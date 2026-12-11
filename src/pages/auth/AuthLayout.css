@@ -1,0 +1,51 @@
+
+.AuthPage{
+    height: 100%;
+    width: 100%;
+
+    background-color: #f5f5f5;
+}
+.AuthContainer{
+    height:60vh;
+    width:70vw;
+
+    background-color: #fff;
+    border-radius: 48px;
+
+    display: flex;
+    flex-direction: row;
+}
+.AuthForm{
+    height:100%;
+    width:50%;
+
+    padding: auto 48px;
+
+}
+.LoginImg{
+    height:100%;
+    width:50%;
+}
+.AuthImg>.AuthImg-Container{
+    height:100%;
+    width:100%;
+
+    background-image: url("") no-repeat;
+    background-size: cover;
+    background-position: center;
+}
+
+
+.AuthForm>.AuthForm-TitleContainer{
+    display:flex;
+    flex-flow:row;
+    gap:8px
+}
+.AuthForm>.AuthForm-TitleContainer>.AuthForm-TitleLogo{
+
+}
+.AuthForm>.AuthForm-TitleContainer>.AuthForm-TitleText{
+    font-family: "IRANSansWeb";
+    font-size: 36px;
+    color:#047857
+}

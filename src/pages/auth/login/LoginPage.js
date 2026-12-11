@@ -1,16 +1,15 @@
+
+import { AuthLayout } from "../AuthLayout.js"
+
 export function LoginPage() {
     return `
-        <main class="LoginPage">
+        <div class="LoginForm-InputContainer-First"></div>
+        <div class="LoginForm-InputContainer-Second"></div>
+        <div class="LoginForm-ButtonContainer-sumbit"></div>
 
-            <div class="LoginContainer">
-                <div class="LoginForm">
-                    <div class="LoginForm-TitleContainer">
-                        <div class="LoginForm-TitleLogo"></div>
-                        <div class="LoginForm-TitleText">هایپر مارکت</div>
-                    </div>
-                </div>
-                <div class="LoginImg"></div>
-            </div>
-        </main>
+        <div class="LoginForm-ButtonContainer-NoAcc">
+            <div>حساب کاربری ندارید؟</div>
+            <div onclick="${AuthLayout('register')}">ایجاد حساب</div>
+        </div>
     `
 }
