@@ -3,31 +3,16 @@ import { resetStateData, resetStateIndex } from "../state/index.js"
 
 let initialRoutData = []
 
-const setStartHash = () => {
-    const hashState = window.location.hash
-
-    if (hashState == "") {
-        window.location.hash = "#/en/"
-    }
-}
-
-setStartHash()
-
 export const getPathName = () => {
-    let pathName = window.location.hash
+    let pathName = window.location.pathname
 
-    pathName = pathName.slice(4, pathName.length)
-    const isSearch = pathName.indexOf("?")
-
-    // console.log("pathName ==>", pathName)
-
-    if (isSearch != -1) {
-        pathName = pathName.slice(0, isSearch)
+    if (pathName === "/" || pathName.endsWith("/index.htm")) {
+        return "/"
     }
 
-    // console.log("pathName ==>", pathName)
-
-    // console.log("isSearch ==>", isSearch)
+    if (pathName.length > 1 && pathName.endsWith("/")) {
+        pathName = pathName.slice(0, -1)
+    }
 
     return pathName
 }
@@ -35,9 +20,25 @@ export const getPathName = () => {
 
 export const createBrowserRouter = (routData) => {
     initialRoutData = routData
+
+    if (window.location.hash.startsWith("#/")) {
+        let route = window.location.hash.slice(2)
+
+        if (route.startsWith("en/")) {
+            route = route.slice(3)
+        }
+        else if (route.startsWith("/")) {
+            route = route.slice(1)
+        }
+
+        route = route ? `/${route.replace(/^\/?/, "")}` : "/"
+        history.replaceState(null, "", route)
+    }
+
     initEvents()
     rebuildWebPages()
-    // console.log("initialRoutData ==>", initialRoutData)
+
+    window.addEventListener("popstate", rebuildWebPages)
 }
 
 
@@ -63,25 +64,13 @@ export const rebuildWebPages = () => {
 }
 
 
-export const useGetLocale = () => {
-    let locale = window.location.hash
-
-    // console.log("locale ==>", locale)
-
-    locale = locale.slice(2, 4)
-
-    // console.log("locale ==>", locale)
-    return locale
-}
-
-
 export const useNavigation = () => {
-
-    const locale = useGetLocale()
 
     const navigation = (routName) => {
         resetStateData()
-        window.location.hash = `#/${locale}${routName}`
+
+        const route = routName.startsWith("/") ? routName : `/${routName}`
+        history.pushState(null, "", route)
         rebuildWebPages()
     }
 
@@ -124,49 +113,30 @@ export const updateLocale = () => {
 //     return { set, get, getAll }
 // }
 
-
-
 export const useSearchParams = () => {
     const getCurrentParams = () => {
-        const hash = window.location.hash;
-        const [route, queryString = ""] = hash.split("?");
-
-        // console.log(hash.split("?"))
-
-        // console.log("queryString ==>", queryString)
-        
-        return {
-            route,
-            params: new URLSearchParams(queryString)
-        };
-    };
+        return new URLSearchParams(window.location.search)
+    }
 
     const set = (name, value) => {
-        const { route, params } = getCurrentParams();
+        const params = getCurrentParams()
 
-        const getParam = params.get(name);
+        if (params.get(name) !== value) {
+            params.set(name, value)
 
-        if (!getParam) {
-            params.set(name, value);
+            const search = params.toString()
+            const newUrl = `${window.location.pathname}${search ? `?${search}` : ""}`
+            history.replaceState(null, "", newUrl)
         }
-        else if (getParam !== value) {
-            params.set(name, value);
-        }
-
-        history.replaceState(
-            null,
-            "",
-            `${window.location.pathname}${window.location.search}${route}?${params.toString()}`
-        );
-    };
+    }
 
     const get = (name) => {
-        return getCurrentParams().params.get(name);
-    };
+        return getCurrentParams().get(name)
+    }
 
     const getAll = (name) => {
-        return getCurrentParams().params.getAll(name);
-    };
+        return getCurrentParams().getAll(name)
+    }
 
-    return { set, get, getAll };
-};
+    return { set, get, getAll }
+}

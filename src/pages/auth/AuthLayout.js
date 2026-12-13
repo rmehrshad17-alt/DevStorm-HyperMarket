@@ -1,12 +1,17 @@
 import { LoginPage } from "./login/LoginPage.js"
 import { RegisterPage } from "./register/RegisterPage.js"
+import { useNavigation } from "../../package/router/router.js"
+import { html } from "../../package/events/index.js"
 
 export function AuthLayout(AuthCurrent = "login") {
-    return `
+
+    const navigate = useNavigation()
+
+    return html`
         <main class="AuthPage">
             <div class="AuthContainer">
                 <div class="AuthForm">
-                    <div class="AuthForm-TitleContainer">
+                    <div onclick=${() => navigate("/")} class="AuthForm-TitleContainer">
                         <div class="AuthForm-TitleLogo"></div>
                         <div class="AuthForm-TitleText">هایپر مارکت</div>
                     </div>
