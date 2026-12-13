@@ -1,0 +1,69 @@
+.toast-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 9999;
+}
+
+.toast {
+    position: relative;
+    overflow: hidden;
+    min-width: 250px;
+    padding-inline-start: 5px;
+    padding-inline-end: 40px;
+    padding-block: 16px;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    cursor: pointer;
+    font-size: 17px;
+    opacity: 0;
+    transform: translateX(30px);
+
+    transition: all 0.3s ease;
+}
+
+.toast-show {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.toast-remove {
+    opacity: 0;
+    transform: translateX(30px);
+}
+
+.toast-success {
+    background: #16a34a;
+}
+
+.toast-error {
+    background: #dc2626;
+}
+
+.toast-message {
+    display: block;
+}
+
+.toast-progress {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.25);
+}
+
+.toast-progress-bar {
+    width: 0%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.95);
+    transition: none;
+}
+
+.toast-show .toast-progress-bar {
+    width: 100%;
+}
