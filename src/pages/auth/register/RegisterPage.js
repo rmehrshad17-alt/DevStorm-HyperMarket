@@ -1,7 +1,10 @@
-import { AuthLayout } from "../AuthLayout.js"
+import { html } from "../../../package/events/index.js"
+import { useNavigation } from "../../../package/router/router.js"
 
 export function RegisterPage() {
-    return `
+    const navigate = useNavigation()
+
+    return html`
         <div class="RegisterForm-InputContainer-First"></div>
         <div class="RegisterForm-InputContainer-Second"></div>
         <div class="RegisterForm-InputContainer-Third"></div>
@@ -9,7 +12,7 @@ export function RegisterPage() {
 
         <div class="RegisterForm-ButtonContainer-YessAcc">
             <div>حساب کاربری دارید؟</div>
-            <div onclick="${AuthLayout('login')}">ورود</div>
+            <button type="button" onclick=${() => navigate("/auth/login")}>ورود</button>
         </div>
     `
 }

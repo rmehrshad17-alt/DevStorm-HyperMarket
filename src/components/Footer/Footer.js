@@ -5,7 +5,7 @@ export function Footer(){
                 <div class="holder">
                     <div class="brandTitle">
                         <div class="brandName">
-                            <img src="/src/assets/icons/hyper/store-02.svg">
+                            <img src="/src/assets/Icons/hyper/store-02.svg">
                             <p> نام برند </p>
                         </div>
                         <div class="brandInformation">
@@ -28,13 +28,13 @@ export function Footer(){
                     </div>
                     <div class="symbol">
                         <div class="trustCard">
-                            <img src="/src/assets/icons/hyper/Rectangle 23.svg">
+                            <img src="/src/assets/Icons/hyper/Rectangle 23.svg">
                         </div>
                         <div class="trustCard">
-                            <img src="/src/assets/icons/hyper/Rectangle 24.svg">
+                            <img src="/src/assets/Icons/hyper/Rectangle 24.svg">
                         </div>
                         <div class="trustCard">
-                            <img src="/src/assets/icons/hyper/Rectangle 25.svg">
+                            <img src="/src/assets/Icons/hyper/Rectangle 25.svg">
                         </div>
                     </div>
                 </div>
@@ -44,19 +44,19 @@ export function Footer(){
                     <p> تمامی حقوق متعلق به هایپر می باشد محفوظ است. </p>
                     <div class="iconListFooter">
                         <div class="images">
-                            <img src="/src/assets/icons/hyper/facebook.svg">
+                            <img src="/src/assets/Icons/hyper/facebook.svg">
                         </div>
                         <div class="images">
-                            <img src="/src/assets/icons/hyper/twitter.svg">
+                            <img src="/src/assets/Icons/hyper/twitter.svg">
                         </div>
                         <div class="images">
-                            <img src="/src/assets/icons/hyper/whatsapp.svg">
+                            <img src="/src/assets/Icons/hyper/whatsapp.svg">
                         </div>
                         <div class="images">
-                            <img src="/src/assets/icons/hyper/Telegram.svg">
+                            <img src="/src/assets/Icons/hyper/Telegram.svg">
                         </div>
                         <div class="images">
-                            <img src="/src/assets/icons/hyper/instagram.svg">
+                            <img src="/src/assets/Icons/hyper/instagram.svg">
                         </div>
                     </div>
                 </div>

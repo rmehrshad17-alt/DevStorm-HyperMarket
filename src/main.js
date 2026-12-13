@@ -1,9 +1,9 @@
-import { createBrowserRouter, useNavigation } from "./package/router/router.js";
-import { idGenerator } from "./package/idGenerator.js";
+import { createBrowserRouter,useNavigation } from "./package/router/router.js";
 import { LandingPage } from "./components/index.js";
+import { AuthLayout } from "./pages/auth/AuthLayout.js";
 
-// const navigation = useNavigation()
-
-createBrowserRouter(
-    { path: "/", element: () => LandingPage() }
-)
+createBrowserRouter([
+    { path: "/", element: () => LandingPage() },
+    { path: "auth/login", element: () => AuthLayout("login") },
+    { path: "auth/register", element: () => AuthLayout("register") }
+])

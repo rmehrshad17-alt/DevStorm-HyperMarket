@@ -1,3 +1,9 @@
+@import url("./components/Header/Header.css");
+@import url("./components/Footer/Footer.css");
+@import url("./pages/auth/AuthLayout.css");
+@import url("./pages/auth/login/LoginPage.css");
+@import url("./pages/auth/register/RegisterPage.css");
+
 /* @font-face {
     font-family: market ;
     src: url(/src/assets/fonts/IranSans.ttf);

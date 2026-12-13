@@ -1,6 +1,5 @@
 import { Footer } from "./Footer/Footer.js";
 import { Header } from "./Header/Header.js";
-import { html } from "../package/events";
 
 export function LandingPage(){
     return`

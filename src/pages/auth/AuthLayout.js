@@ -1,10 +1,7 @@
-
 import { LoginPage } from "./login/LoginPage.js"
-import { RegisterPage } from "./register/RegisterPage,js"
+import { RegisterPage } from "./register/RegisterPage.js"
 
-
-
-export function AuthLayout(AuthCurrent  = "login") {
+export function AuthLayout(AuthCurrent = "login") {
     return `
         <main class="AuthPage">
             <div class="AuthContainer">
