@@ -1,0 +1,146 @@
+#footer{
+    /* border: 1px solid red; */
+    position: relative;
+    display: flex;
+    flex-flow: column;
+    align-items: center;
+    width: 100%;
+    height: 334px;
+}
+#footer > .topFooter{
+    /* border: 1px solid red; */
+    width: 100%;
+    height: 277px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(255, 255, 255, 1);
+}
+#footer> .downFooter{
+    /* border: 1px solid red; */
+    width: 100%;
+    height: 57px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(5, 150, 105, 1);
+}
+#footer > .topFooter > .holder,
+#footer > .downFooter > .holder{
+    /* border: 1px solid palegreen; */
+    width: 1400px;
+    height: 100%;
+    display: flex;
+    position: relative;
+    align-items: center;
+    justify-content: space-between;
+}
+#footer > .topFooter > .holder > .brandTitle{
+    /* border: 1px solid red; */
+    width: 292px;
+    height: 197px;
+    display: flex;
+    flex-flow: column nowrap;
+    justify-content: center;
+    gap: 5px;
+}
+#footer > .topFooter > .holder > .brandTitle > .brandName{
+    /* border: 1px solid red; */
+    width: 163px;
+    height: 56px;
+    gap: 5px;
+    justify-content: center;
+    align-items: center;
+    display: flex;
+}
+#footer > .topFooter > .holder > .brandTitle > .brandName > img{
+    /* border: 1px solid red; */
+    width: 48px;
+    height: 48px;
+}
+#footer > .topFooter > .holder > .brandTitle > .brandName > p{
+    /* border: 1px solid red; */
+    color: rgba(5, 150, 105, 1);
+    font-size: 32px;
+}
+#footer > .topFooter > .holder > .brandTitle > .brandInformation{
+    /* border: 1px solid red; */
+    font-size: 15px;
+}
+#footer > .topFooter > .holder > .access{
+    /* border: 1px solid red; */
+    width: 93px;
+    height: 195px;
+    display: flex;
+    flex-flow: column wrap;
+    justify-content: space-between;
+}
+#footer > .topFooter > .holder > .information{
+    /* border: 1px solid red; */
+    width: 228px;
+    height: 195px;
+    display: flex;
+    flex-flow: column wrap;
+    justify-content: space-between;
+}
+#footer > .topFooter > .holder > .access > .title,
+#footer > .topFooter > .holder > .information > .title{
+    /* border: 1px solid red; */
+    width: 93px;
+    height: 31px;
+    font-size: 16px;
+    font-weight: bold;
+}
+#footer > .topFooter > .holder > .access > .items,
+#footer > .topFooter > .holder > .information > .items{
+    /* border: 1px solid red; */
+    width: 93px;
+    height: 25px;
+    cursor: pointer;
+}
+#footer > .topFooter > .holder > .information > .items{
+    width: 228px;
+}
+#footer > .topFooter > .holder > .symbol{
+    /* border: 1px solid red; */
+    width: 424px;
+    height: 146px;
+    display: flex;
+    flex-flow: row wrap;
+    align-items: center;
+    justify-content: space-between;
+}
+#footer > .topFooter > .holder > .symbol > .trustCard{
+    border: 1px solid rgba(229, 229, 229, 1);
+    border-radius: 18px;
+    width: 125px;
+    height: 146px;
+}
+#footer > .topFooter > .holder > .symbol > .trustCard > img{
+    width: 100%;
+    height: 100%;
+}
+#footer > .downFooter > .holder > p{
+    /* border: 1px solid red; */
+    color: rgba(255, 255, 255, 1);
+    font-size: 15px;
+}
+#footer > .downFooter > .holder > .iconListFooter{
+    /* border: 1px solid red; */
+    width: 216px;
+    height: 30px;
+    display: flex;
+    flex-flow: row wrap;
+    justify-content: space-between;
+    align-items: center;
+}
+#footer > .downFooter > .holder > .iconListFooter > .images{
+    /* border: 1px solid red; */
+    width: 24px;
+    height: 24px;
+    cursor: pointer;
+}
+#footer > .downFooter > .holder > .iconListFooter > .images > img{
+    width: 100%;
+    height: 100%;
+}

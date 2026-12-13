@@ -1,0 +1,188 @@
+html{
+    scrollbar-color: rgba(5, 150, 105, 1) #eee;
+    scrollbar-width: thin;
+    scroll-behavior: smooth;
+}
+@font-face {
+    font-family: market ;
+    src: url(/src/assets/fonts/IranSans.ttf);
+}
+body{
+    margin: 0;
+    padding: 0;
+    direction: rtl;
+    font-family: market;
+    background-color: rgba(245, 245, 245, 1);
+}
+#header{
+    /* border: 1px solid red; */
+    width: 100%;
+    height: 174px;
+    display: flex;
+    flex-flow: column nowrap;
+    position: fixed;
+    z-index: 1;
+}
+#header > .searchAction{
+    /* border: 1px solid red; */
+    width: 100%;
+    height: 96px;
+    background-color: rgba(5, 150, 105, 1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+#header > .searchAction > .holder,
+#header > .menu > .holder{
+    /* border: 1px solid hotpink; */
+    width: 1400px;
+    height: 100%;
+    display: flex;
+    position: relative;
+    align-items: center;
+    justify-content: space-between;
+}
+#header > .searchAction > .holder > div,
+#header > .menu > .holder > div{
+    display: flex;
+    position: relative;
+    align-items: center;
+    justify-content: space-between;
+}
+#header > .searchAction > .holder > .logo{
+    /* border: 1px solid red; */
+    width: 163px;
+    height: 56px;
+    gap: 4px;
+    justify-content: center;
+    align-items: center;
+    display: flex;
+    flex-flow: row nowrap;
+}
+#header > .searchAction > .holder > .logo > img{
+    width: 48px;
+    height: 48px;
+}
+#header > .searchAction > .holder > .logo > p{
+    /* border: 1px solid red; */
+    color: rgba(245, 245, 245, 1);
+    font-size: 32px;
+}
+#header > .searchAction > .holder > .searchBox{
+    /* border: 1px solid red; */
+    width: 505px;
+    height: 49px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    z-index: 0;
+}
+#header > .searchAction > .holder > .searchBox > input{
+    /* border: 1px solid red; */
+    width: 100%;
+    height: 100%;
+    border-radius: 50px;
+    background: rgba(255, 255, 255, 0.35);
+    font-family: market;
+    border: none;
+    outline: none;
+    font-size: 15px;
+    text-indent: 10px;
+    color: rgba(255, 255, 255, 1);
+}
+#header > .searchAction > .holder > .searchBox > img{
+    /* border: 1px solid red; */
+    width: 30px;
+    height: 30px;
+    position: absolute;
+    cursor: pointer;
+    left: 15px;
+}
+#header > .searchAction > .holder > .iconList{
+    /* border: 1px solid red; */
+    width: 88px;
+    height: 32px;
+    display: flex;
+    flex-flow: row wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+#header > .searchAction > .holder > .iconList > .userIcon,
+#header > .searchAction > .holder > .iconList > .shoppingIcon{
+    /* border: 1px solid red; */
+    width: 32px;
+    height: 32px;
+    cursor: pointer;
+}
+#header > .searchAction > .holder > .iconList > .userIcon > img,
+#header > .searchAction > .holder > .iconList > .shoppingIcon > img{
+    width: 100%;
+    height: 100%;    
+}
+#header > .menu{
+    /* border: 1px solid red; */
+    width: 100%;
+    height: 78px;
+    background-color: rgba(255, 255, 255, 1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+#header > .menu > .holder > .menuBox{
+    /* border: 1px solid red; */
+    width: 887px;
+    height: 28px;
+    display: flex;
+    justify-content: space-between;
+}
+#header > .menu > .holder > .menuBox > .menuItems{
+    /* border: 1px solid red; */
+    color: rgba(30, 30, 30, 1);
+    cursor: pointer;
+    font-size: 15px;
+    transition: 0.3s;
+}
+#header > .menu > .holder > .menuBox > .menuItems:hover{
+    font-weight: bolder;
+    font-size: 18px;
+    transform: 0.6s;
+}
+#header > .menu > .holder > .menuBox > .home{
+    font-size: 20px;
+    font-weight: bold;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    display: flex;
+    flex-flow: row nowrap;
+}
+#header > .menu > .holder > .menuBox > .home:hover{
+    font-weight: bolder;
+    font-size: 22px;
+}
+#header > .menu > .holder > .menuBox > .home > img{
+    width: 28px;
+    height: 28px;
+}
+#header > .menu > .holder > .location{
+    border: 2px solid rgba(5, 150, 105, 1);
+    border-radius: 50px;
+    width: 176px;
+    height: 38px;
+    display: flex;
+    flex-flow: row nowrap;
+    justify-content: center;
+    align-items: center;   
+    gap: 5px; 
+    cursor: pointer;
+}
+#header > .menu > .holder > .location > img{
+    width: 20px;
+    height: 20px;
+}
+#header > .menu > .holder > .location > p{
+    color: rgba(5, 150, 105, 1);
+    font-size: 13px;
+    font-weight: bold;
+}
