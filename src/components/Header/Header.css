@@ -1,19 +1,4 @@
-html{
-    scrollbar-color: rgba(5, 150, 105, 1) #eee;
-    scrollbar-width: thin;
-    scroll-behavior: smooth;
-}
-@font-face {
-    font-family: market ;
-    src: url(/src/assets/fonts/IranSans.ttf);
-}
-body{
-    margin: 0;
-    padding: 0;
-    direction: rtl;
-    font-family: market;
-    background-color: rgba(245, 245, 245, 1);
-}
+
 #header{
     /* border: 1px solid red; */
     width: 100%;
@@ -83,7 +68,8 @@ body{
     height: 100%;
     border-radius: 50px;
     background: rgba(255, 255, 255, 0.35);
-    font-family: market;
+    /* font-family: market; */
+    font-family: "IranSansWeb";
     border: none;
     outline: none;
     font-size: 15px;

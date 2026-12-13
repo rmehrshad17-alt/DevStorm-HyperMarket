@@ -1,4 +1,22 @@
-body {
+/* @font-face {
+    font-family: market ;
+    src: url(/src/assets/fonts/IranSans.ttf);
+} */
+ 
+@font-face {
+    font-family: "IranSansWeb";
+    src: url(./assets/Fonts/IRANSansWeb\(FaNum\).ttf);
+}
+html{
+    scrollbar-color: rgba(5, 150, 105, 1) #eee;
+    scrollbar-width: thin;
+    scroll-behavior: smooth;
+}
+body{
     margin: 0;
-    background: #e8e8e8;
+    padding: 0;
+    direction: rtl;
+    /* font-family: market; */
+    font-family: "IranSansWeb";
+    background-color: rgba(245, 245, 245, 1);
 }

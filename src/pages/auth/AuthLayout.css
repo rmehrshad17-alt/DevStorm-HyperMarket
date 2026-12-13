@@ -30,7 +30,7 @@
     height:100%;
     width:100%;
 
-    background-image: url("") no-repeat;
+    background-image: url("../../assets/Images/AuthImg.jpg") no-repeat;
     background-size: cover;
     background-position: center;
 }
@@ -42,7 +42,7 @@
     gap:8px
 }
 .AuthForm>.AuthForm-TitleContainer>.AuthForm-TitleLogo{
-
+    background: url("../../assets/Icons/store-01.svg") no-repeat 50% 50%;
 }
 .AuthForm>.AuthForm-TitleContainer>.AuthForm-TitleText{
     font-family: "IRANSansWeb";
