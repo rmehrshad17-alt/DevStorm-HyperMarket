@@ -14,7 +14,7 @@ export function AuthLayout(AuthCurrent = "login") {
                     ${AuthCurrent === "login" ? LoginPage() : RegisterPage()}
                 </div>
 
-                <div class="AuthinImg">
+                <div class="AuthImg">
                     <div class="AuthImg-Container"></div>
                 </div>
             </div>
