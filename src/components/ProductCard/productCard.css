@@ -1,0 +1,110 @@
+.product-card {
+    width: 280px;
+    min-height: 390px;
+    overflow: hidden;
+    position: relative;
+    box-sizing: border-box;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 18px;
+    box-shadow: 0 6px 18px rgba(30, 30, 30, 0.08);
+    font-family: "IranSansWeb";
+    direction: rtl;
+}
+
+.product-card-image {
+    width: 100%;
+    height: 220px;
+    display: block;
+    object-fit: cover;
+}
+
+.product-card-discount {
+    position: absolute;
+    z-index: 2;
+    top: 12px;
+    left: 12px;
+    min-width: 52px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    background: #ef4444;
+    border-radius: 50%;
+    font-size: 13px;
+    font-weight: 700;
+    box-shadow: 0 4px 10px rgba(239, 68, 68, 0.25);
+}
+
+.product-card-content {
+    padding: 16px;
+}
+
+.product-card-content h3 {
+    margin: 0 0 8px;
+    color: #1e1e1e;
+    font-size: 17px;
+}
+
+.product-card-content p {
+    min-height: 42px;
+    margin: 0 0 14px;
+    color: #6b7280;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.product-card-footer {
+    direction: ltr;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.product-card-price {
+    direction: rtl;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    line-height: 1.35;
+}
+
+.product-card-real-price {
+    color: #8b8b8b;
+    opacity: 0.55;
+    font-size: 12px;
+    text-decoration: line-through;
+}
+
+.product-card-discount-price {
+    color: #1e1e1e;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.product-card:not(.has-discount) .product-card-discount-price {
+    color: #059669;
+}
+
+.product-card-button {
+    min-width: 132px;
+    height: 42px;
+    padding: 0 14px;
+    box-sizing: border-box;
+    color: #059669;
+    background: #fff;
+    border: 2px solid #059669;
+    border-radius: 10px;
+    font-family: "IranSansWeb", sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.product-card-button:hover {
+    color: #fff;
+    background: #059669;
+}
