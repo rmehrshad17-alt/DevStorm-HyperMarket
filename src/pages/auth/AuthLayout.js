@@ -11,9 +11,9 @@ export function AuthLayout(AuthCurrent = "login") {
         <main class="AuthPage">
             <div class="AuthContainer">
                 <div class="AuthForm">
-                    <div onclick=${() => navigate("/")} class="AuthForm-TitleContainer">
-                        <div class="AuthForm-TitleLogo"></div>
-                        <div class="AuthForm-TitleText">هایپر مارکت</div>
+                    <div  class="AuthForm-TitleContainer">
+                        <div onclick=${() => navigate("/")} class="AuthForm-TitleLogo"></div>
+                        <div onclick=${() => navigate("/")} class="AuthForm-TitleText">هایپر مارکت</div>
                     </div>
 
                     ${AuthCurrent === "login" ? LoginPage() : RegisterPage()}
