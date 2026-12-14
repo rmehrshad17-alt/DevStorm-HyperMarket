@@ -1,12 +1,5 @@
 import { Footer } from "./Footer/Footer.js";
 import { Header } from "./Header/Header.js";
+import { ProductCard } from "./ProductCard/productCard.js";
 
-export function LandingPage(){
-    return`
-        ${Header()}
-        <main style="min-height:70vh">
-        
-        </main>
-        ${Footer()}
-    `
-}
+export {Footer, Header, ProductCard};

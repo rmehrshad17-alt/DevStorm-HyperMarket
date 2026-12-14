@@ -1,3 +1,4 @@
+@import url("./components/ProductCard/productCard.css");
 @import url("./components/Header/Header.css");
 @import url("./components/Footer/Footer.css");
 @import url("./pages/auth/AuthLayout.css");
@@ -25,4 +26,5 @@ body{
     /* font-family: market; */
     font-family: "IranSansWeb";
     background-color: rgba(245, 245, 245, 1);
+    caret-color:transparent
 }

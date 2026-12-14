@@ -16,6 +16,7 @@
     display: flex;
     justify-content: center;
     align-items: center;
+
 }
 #header > .searchAction > .holder,
 #header > .menu > .holder{
@@ -75,6 +76,9 @@
     font-size: 15px;
     text-indent: 10px;
     color: rgba(255, 255, 255, 1);
+
+    caret-color: auto;
+
 }
 #header > .searchAction > .holder > .searchBox > img{
     /* border: 1px solid red; */
