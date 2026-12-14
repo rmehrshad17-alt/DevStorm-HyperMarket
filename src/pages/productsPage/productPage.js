@@ -1,6 +1,6 @@
 import { Header, Footer, ProductCard } from "../../components/index.js";
 import { html } from "../../package/events/index.js";
-import { products } from "../mock/products.js";
+import { products } from "../mock/products.json";
 
 export function ProductPage(productKind){
     return html`
