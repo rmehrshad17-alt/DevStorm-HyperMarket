@@ -1,4 +1,4 @@
-import { html } from "../../package/events/index.js";
+import { html } from "../../../package/events/index.js";
 
 
 export function ProductCard(product){

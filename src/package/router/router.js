@@ -6,6 +6,10 @@ let initialRoutData = []
 export const getPathName = () => {
     let pathName = window.location.pathname
 
+    if (window.location.hash.startsWith("#/")) {
+        pathName = window.location.hash.slice(1).split("?")[0]
+    }
+
     if (pathName === "/" || pathName.endsWith("/index.htm")) {
         return "/"
     }
@@ -21,20 +25,6 @@ export const getPathName = () => {
 export const createBrowserRouter = (routData) => {
     initialRoutData = routData
 
-    if (window.location.hash.startsWith("#/")) {
-        let route = window.location.hash.slice(2)
-
-        if (route.startsWith("en/")) {
-            route = route.slice(3)
-        }
-        else if (route.startsWith("/")) {
-            route = route.slice(1)
-        }
-
-        route = route ? `/${route.replace(/^\/?/, "")}` : "/"
-        history.replaceState(null, "", route)
-    }
-
     initEvents()
     rebuildWebPages()
 
@@ -42,7 +32,9 @@ export const createBrowserRouter = (routData) => {
 }
 
 
-export const rebuildWebPages = () => {
+let renderId = 0
+
+export const rebuildWebPages = async () => {
 
     ///// reset state index
     resetStateIndex()
@@ -53,14 +45,19 @@ export const rebuildWebPages = () => {
     const pathName = getPathName()
 
     const rootElement = document.getElementById("root")
+    if (!rootElement) return
+
+    const currentRenderId = ++renderId
     rootElement.innerHTML = ""
 
-    initialRoutData.forEach((rout) => {
-        if (rout.path == pathName) {
-            rootElement.innerHTML = rout.element()
-            // rootElement.innerHTML = renderComponent("", rout.element())
-        }
-    })
+    const rout = initialRoutData.find((item) => item.path === pathName)
+    if (!rout) return
+
+    const pageContent = await rout.element()
+    if (currentRenderId === renderId) {
+        rootElement.innerHTML = pageContent
+        rout.onRender?.()
+    }
 }
 
 
@@ -70,7 +67,7 @@ export const useNavigation = () => {
         resetStateData()
 
         const route = routName.startsWith("/") ? routName : `/${routName}`
-        history.pushState(null, "", route)
+        history.pushState(null, "", `#${route}`)
         rebuildWebPages()
     }
 
