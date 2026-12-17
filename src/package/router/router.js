@@ -32,6 +32,38 @@ export const createBrowserRouter = (routData) => {
 }
 
 
+const getRouteParams = (routePath, pathName) => {
+    const routeParts = routePath.split("/").filter(Boolean)
+    const pathParts = pathName.split("/").filter(Boolean)
+    const params = {}
+    let pathIndex = 0
+
+    for (const routePart of routeParts) {
+        const isParameter = routePart.startsWith(":")
+        const isOptional = isParameter && routePart.endsWith("?")
+
+        if (isParameter) {
+            const paramName = routePart.slice(1, isOptional ? -1 : undefined)
+            const value = pathParts[pathIndex]
+
+            if (value === undefined) {
+                if (isOptional) continue
+                return null
+            }
+
+            params[paramName] = decodeURIComponent(value)
+            pathIndex += 1
+            continue
+        }
+
+        if (routePart !== pathParts[pathIndex]) return null
+        pathIndex += 1
+    }
+
+    return pathIndex === pathParts.length ? params : null
+}
+
+
 let renderId = 0
 
 export const rebuildWebPages = async () => {
@@ -50,13 +82,16 @@ export const rebuildWebPages = async () => {
     const currentRenderId = ++renderId
     rootElement.innerHTML = ""
 
-    const rout = initialRoutData.find((item) => item.path === pathName)
-    if (!rout) return
+    const matchedRoute = initialRoutData
+        .map((item) => ({ item, params: getRouteParams(item.path, pathName) }))
+        .find((match) => match.params !== null)
+    if (!matchedRoute) return
 
-    const pageContent = await rout.element()
+    const { item: rout, params } = matchedRoute
+    const pageContent = await rout.element(params)
     if (currentRenderId === renderId) {
         rootElement.innerHTML = pageContent
-        rout.onRender?.()
+        rout.onRender?.(params)
     }
 }
 
