@@ -157,6 +157,66 @@
 	cursor: default;
 }
 
+.smart-basket{
+    position: fixed;
+	min-width: 230px;
+    bottom: 20px;
+	left: 50%;
+    color: #fff;
+    
+	background: linear-gradient(135deg, #10a878, #047857);
+	border: 1px solid rgba(255, 255, 255, 0.45);
+	border-radius: 40px;
+	box-shadow: 0 8px 22px rgba(4, 120, 87, 0.3);
+	padding: 12px 18px;
+    box-sizing: border-box;
+    z-index: 1000;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 10px;
+    font-family: "IranSansWeb";
+	font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+	opacity: 0;
+	visibility: hidden;
+	transform: translate(-50%, 18px);
+	transition: opacity 0.25s ease 1s, transform 0.25s ease 1s, visibility 0s linear 1.25s, box-shadow 0.25s ease;
+}
+
+.smart-basket.is-visible {
+	opacity: 1;
+	visibility: visible;
+	transform: translate(-50%, 0);
+	transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s linear, box-shadow 0.25s ease;
+}
+
+.smart-basket:hover {
+	box-shadow: 0 11px 26px rgba(4, 120, 87, 0.4);
+	transform: translate(-50%, -3px);
+}
+
+/* .smart-basket-icon {
+	font-size: 20px;
+	line-height: 1;
+} */
+
+.smart-basket-count {
+	min-width: 35px;
+	height: 35px;
+	padding: 0 6px;
+    margin-right:5px;
+	box-sizing: border-box;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	color: #047857;
+	background: #fff;
+	border-radius: 20px;
+	font-size: 14px;
+}
+
 @media (max-width: 900px) {
 	.ProductPage-layout {
 		flex-direction: column;
