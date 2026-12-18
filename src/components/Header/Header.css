@@ -6,7 +6,9 @@
     display: flex;
     flex-flow: column nowrap;
     position: fixed;
-    z-index: 1;
+    top: 0;
+    left: 0;
+    z-index: 4;
 }
 #header > .searchAction{
     /* border: 1px solid red; */
@@ -27,13 +29,18 @@
     position: relative;
     align-items: center;
     justify-content: space-between;
+
 }
+
 #header > .searchAction > .holder > div,
 #header > .menu > .holder > div{
     display: flex;
     position: relative;
     align-items: center;
     justify-content: space-between;
+
+    cursor: pointer;
+
 }
 #header > .searchAction > .holder > .logo{
     /* border: 1px solid red; */

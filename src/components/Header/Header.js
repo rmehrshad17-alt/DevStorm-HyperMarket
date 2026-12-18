@@ -9,7 +9,7 @@ export function Header(){
         <div id="header">
             <div class="searchAction">
                 <div class="holder">
-                    <div class="logo">
+                    <div onclick=${() => navigate("/")} class="logo">
                         <img src="/src/assets/Icons/hyper/store-01.svg">
                         <p> نام برند </p>
                     </div>
@@ -30,17 +30,17 @@ export function Header(){
             <div class="menu">
                 <div class="holder">
                     <div class="menuBox">
-                        <div class="menuItems home">
+                        <div onclick=${() => navigate("/")} class="menuItems home">
                             <img src="/src/assets/Icons/hyper/Polygon 1.svg">
                             خانه 
                         </div>
-                        <div class="menuItems"> سوپر مارکت </div>
-                        <div class="menuItems"> آرایشی بهداشتی </div>
-                        <div class="menuItems"> آجیل و خشکبار </div>
-                        <div class="menuItems"> مواد پروتئینی </div>
-                        <div class="menuItems"> میوه و سبزیجات </div>
-                        <div class="menuItems"> لوازم تحریر </div>
-                        <div class="menuItems"> دخانیات </div>
+                        <div onclick=${() => navigate("/products/superMarket")} class="menuItems"> سوپر مارکت </div>
+                        <div onclick=${() => navigate("/products/cosmetic")} class="menuItems"> آرایشی بهداشتی </div>
+                        <div onclick=${() => navigate("/products/nuts")} class="menuItems"> آجیل و خشکبار </div>
+                        <div onclick=${() => navigate("/products/proteinProducts")} class="menuItems"> مواد پروتئینی </div>
+                        <div onclick=${() => navigate("/products/fruitsVegetables")} class="menuItems"> میوه و سبزیجات </div>
+                        <div onclick=${() => navigate("/products/Stationery")} class="menuItems"> لوازم تحریر </div>
+                        <div onclick=${() => navigate("/products/tobaccoProducts")} class="menuItems"> دخانیات </div>
                     </div>
                     <div class="location">
                         <img src="/src/assets/Icons/hyper/location-06.svg">
