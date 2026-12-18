@@ -49,10 +49,43 @@
 
 .product-card-content p {
     min-height: 42px;
-    margin: 0 0 14px;
+    flex: 1;
+    margin: 0;
     color: #6b7280;
     font-size: 13px;
     line-height: 1.7;
+}
+
+.product-card-description-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.product-card-fav {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    padding: 0;
+    /* color: #777; */
+    border: 1px solid #ddd;
+    border-radius: 50%;
+    font-size: 19px;
+    cursor: pointer;
+
+    background-image:url("../../../assets/Icons/hyper/heart-notactive.svg");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 50% 50%;
+
+    transition: background-image 0.2s ease, color 0.2s ease;
+}
+
+.product-card-fav.on {
+
+    background-image:url("../../../assets/Icons/hyper/heart-active.svg");
+
 }
 
 .product-card-footer {
@@ -108,3 +141,38 @@
     color: #fff;
     background: #059669;
 }
+
+.product-card-basket {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.product-card-countButton {
+    width: 36px;
+    min-width: 36px;
+    height: 36px;
+    padding: 0;
+    color: #059669;
+    background: #fff;
+    border: 2px solid #059669;
+    border-radius: 10px;
+    font-family: "IranSansWeb", sans-serif;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.product-card-countButton:hover {
+    color: #fff;
+    background: #059669;
+}
+
+.product-card-count {
+    min-width: 20px;
+    color: #1e1e1e;
+    text-align: center;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+

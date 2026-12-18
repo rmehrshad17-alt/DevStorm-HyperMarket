@@ -1,4 +1,4 @@
-import { Header, Footer, ProductCard } from "../../components/index.js";
+import { Header, Footer, ProductCard,basket } from "../../components/index.js";
 import { html } from "../../package/events/index.js";
 
 const products = import("../../mock/products/products.json", { with: { type: "json" } })
@@ -13,6 +13,30 @@ const categoryLabels = {
     Stationery: "لوازم تحریر",
     tobaccoProducts: "دخانیات",
 };
+
+let basketChangeListenerInitialized = false;
+
+function updateSmartBasketVisibility() {
+    const smartBasket = document.querySelector(".smart-basket");
+    if (!smartBasket) return;
+
+    const itemCount = basket().reduce((total, item) => total + Number(item.count || 0), 0);
+    smartBasket.classList.toggle("is-visible", itemCount > 0);
+    smartBasket.setAttribute("aria-hidden", String(itemCount === 0));
+    const countElement = smartBasket.querySelector(".smart-basket-count");
+    if (countElement) countElement.textContent = itemCount;
+}
+
+function basketFinal() {
+    const itemCount = basket().reduce((total, item) => total + Number(item.count || 0), 0);
+    return html`
+        <button type="button" aria-label="انتقال به سبد خرید" aria-live="polite" aria-hidden="${itemCount === 0}" class="smart-basket${itemCount > 0 ? " is-visible" : ""}">
+            <span class="smart-basket-icon" aria-hidden="true"></span>
+            <span class="smart-basket-label">مشاهده سبد خرید</span>
+            <span class="smart-basket-count">${itemCount}</span>
+        </button>
+    `;
+}
 
 export function ProductPage(productKind = "all"){
     return html`
@@ -48,6 +72,7 @@ export function ProductPage(productKind = "all"){
             </div>
             <nav class="ProductPage-pagination" aria-label="صفحه‌بندی محصولات"></nav>
         </main>
+        ${basketFinal()}
         ${Footer()}
     `;
 }
@@ -55,6 +80,12 @@ export function ProductPage(productKind = "all"){
 export function initProductPageEffects(productKind = "all") {
     const productPage = document.querySelector(".ProductPage");
     if (!productPage) return;
+
+    updateSmartBasketVisibility();
+    if (!basketChangeListenerInitialized) {
+        window.addEventListener("basketchange", updateSmartBasketVisibility);
+        basketChangeListenerInitialized = true;
+    }
 
     productKind = productKind === "all" ? productPage.dataset.productKind || "all" : productKind;
     const productsContainer = productPage.querySelector(".ProductPage-products");
