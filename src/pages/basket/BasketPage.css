@@ -94,7 +94,6 @@
     display: flex;
     flex-flow: column;
     gap: 32px;
-    as
 }
 .basketPayment-producTotal-text{
     font-weight: 700;
