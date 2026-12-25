@@ -6,6 +6,8 @@
 @import url("./pages/auth/register/RegisterPage.css");
 @import url("./pages/productsPage/productPage.css");
 @import url("./components/UI/BannersSlider/BannersSlider.css");
+@import url("./components/UI/PromotionalImages/PromotionalImages.css");
+@import url("./components/UI/ProductsCarousel/ProductsCarousel.css");
 
 
 /* @font-face {
@@ -23,6 +25,7 @@ html{
     scroll-behavior: smooth;
 }
 body{
+    /* height: auto; */
     margin: 0;
     padding: 0;
     direction: rtl;
