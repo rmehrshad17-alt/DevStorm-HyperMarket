@@ -17,6 +17,7 @@ export async function LandingPage(){
                 title: "تخفیف‌های شگفت‌انگیز",
                 products: products.superMarket,  
                 bgColor:'red',
+                txColor:'white',
             })}
             ${ProductsCarousel({
                 id:"snacks",
