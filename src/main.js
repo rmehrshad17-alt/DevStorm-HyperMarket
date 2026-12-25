@@ -1,9 +1,12 @@
 import { createBrowserRouter } from "./package/router/router.js";
-import { LandingPage , initLandingPageEffects } from "./pages/Landing/LandingPage.js";
-import { AuthLayout } from "./pages/auth/AuthLayout.js";
-import { ProductPage, initProductPageEffects } from "./pages/productsPage/productPage.js";
-
-
+import {ProductPage,
+     initProductPageEffects ,
+     AuthLayout ,
+     LandingPage , 
+     initLandingPageEffects,
+     BasketPage ,
+     initBasketPageEffects} from "./pages/index.js"
+     
 createBrowserRouter([
     { path: "/",
     element: LandingPage,
@@ -15,6 +18,11 @@ createBrowserRouter([
     path: "/products/:productKind?",
     element: ({ productKind }) => ProductPage(productKind),
     onRender: ({ productKind }) => initProductPageEffects(productKind)
+    },
+    {
+        path:"/basket",
+        element:({basketProducts}) => BasketPage(basketProducts),
+        onRender:({basketProducts}) => initBasketPageEffects(basketProducts)
     }
 ])
 

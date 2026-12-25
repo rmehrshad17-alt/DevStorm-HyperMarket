@@ -21,7 +21,7 @@ export function Header(){
                         <div onclick=${() => navigate("/auth/login")} class="userIcon">
                             <img src="/src/assets/Icons/hyper/user.svg">
                         </div>
-                        <div class="shoppingIcon">
+                        <div onclick=${() => navigate("/basket")} class="shoppingIcon">
                             <img src="/src/assets/Icons/hyper/shopping-basket-01.svg">
                         </div>
                     </div>
