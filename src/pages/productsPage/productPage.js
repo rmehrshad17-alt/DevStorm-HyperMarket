@@ -1,4 +1,4 @@
-import { Header, Footer, ProductCard,basket } from "../../components/index.js";
+import { Header, Footer, ProductCard , basket } from "../../components/index.js";
 import { html } from "../../package/events/index.js";
 
 const products = import("../../mock/products/products.json", { with: { type: "json" } })
