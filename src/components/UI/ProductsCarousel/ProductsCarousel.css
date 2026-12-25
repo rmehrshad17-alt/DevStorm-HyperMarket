@@ -24,7 +24,7 @@
     box-sizing: border-box;
 }  
 .product-slider.is-red{ 
-    background: #e5393f; 
+    background: green; 
 } 
 .product-slider-head{
     display: flex;
