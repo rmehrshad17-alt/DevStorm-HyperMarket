@@ -1,10 +1,28 @@
-import { createBrowserRouter,useNavigation } from "./package/router/router.js";
-import { LandingPage } from "./pages/Landing/LandingPage.js";
-import { AuthLayout } from "./pages/auth/AuthLayout.js";
-
+import { createBrowserRouter } from "./package/router/router.js";
+import {ProductPage,
+     initProductPageEffects ,
+     AuthLayout ,
+     LandingPage , 
+     initLandingPageEffects,
+     BasketPage ,
+     initBasketPageEffects} from "./pages/index.js"
+     
 createBrowserRouter([
-    { path: "/", element: () => LandingPage() } ,
+    { path: "/",
+    element: LandingPage,
+    onRender: initLandingPageEffects
+    } ,
     { path: "/auth/login", element: () => AuthLayout("login") },
-    { path: "/auth/register", element: () => AuthLayout("register") }
+    { path: "/auth/register", element: () => AuthLayout("register") },
+    {
+    path: "/products/:productKind?",
+    element: ({ productKind }) => ProductPage(productKind),
+    onRender: ({ productKind }) => initProductPageEffects(productKind)
+    },
+    {
+        path:"/basket",
+        element:({basketProducts}) => BasketPage(basketProducts),
+        onRender:({basketProducts}) => initBasketPageEffects(basketProducts)
+    }
 ])
 

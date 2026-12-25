@@ -1,9 +1,14 @@
-@import url("./components/ProductCard/productCard.css");
+@import url("./components/UI/ProductCard/productCard.css");
 @import url("./components/Header/Header.css");
 @import url("./components/Footer/Footer.css");
 @import url("./pages/auth/AuthLayout.css");
 @import url("./pages/auth/login/LoginPage.css");
 @import url("./pages/auth/register/RegisterPage.css");
+@import url("./pages/productsPage/productPage.css");
+@import url("./components/UI/BannersSlider/BannersSlider.css");
+@import url("./components/UI/PromotionalImages/PromotionalImages.css");
+@import url("./components/UI/ProductsCarousel/ProductsCarousel.css");
+@import url("./pages/basket/BasketPage.css");
 
 /* @font-face {
     font-family: market ;
@@ -20,6 +25,7 @@ html{
     scroll-behavior: smooth;
 }
 body{
+    /* height: auto; */
     margin: 0;
     padding: 0;
     direction: rtl;

@@ -1,0 +1,132 @@
+.BasketPage {
+	/* border: 1px solid green; */
+	width: 1400px;
+	max-width: 95%;
+	margin: 250px 150px 60px;
+	direction: rtl;
+}
+.BasketPage-layout{
+	display: flex;
+	align-items: flex-start;
+    gap:24px;
+}
+.basketProductCards-section {
+    height:400px;
+	width: 1000px;
+	min-width: 240px;
+	padding: 28px;
+	box-sizing: border-box;
+	background-color: #fff;
+	border: 1px solid #e5e7eb;
+	border-radius: 20px;
+}
+.basketPage-products-result{
+    height: calc(100% - 56px);
+    padding-inline-end: 8px;
+    overflow-y: auto;
+    scrollbar-gutter: stable;
+    scrollbar-width: thin;
+    scrollbar-color: #059669 #f1f5f3;
+
+    display: flex;
+    flex-flow: column;
+    gap: 20px;
+
+}
+.basketPayment-section{
+    height:auto;
+	width: 400px;
+	min-width: 240px;
+	padding: 20px 12px;
+	box-sizing: border-box;
+	background-color: #fff;
+	border: 1px solid #e5e7eb;
+	border-radius: 20px;
+
+    
+}
+.basketPayment-section-header{
+    height: 65%;
+    width: auto ;
+    padding: 28px 28px;
+    border-bottom: 1px solid #d4d4d4;
+    display: flex;
+    flex-flow: column;
+    gap: 32px;
+}
+.basketPayment-productCount,
+.basketPayment-productPrice,
+.basketPayment-productDiscount,
+.basketPayment-producTotal{
+    height: calc(100% / 3);
+    /* border: 1px solid #333; */
+    display: flex;
+    flex-flow: row;
+    justify-content: space-between;
+    align-items: center;
+    
+}
+.basketPayment-productCount-text,
+.basketPayment-productPrice-text,
+.basketPayment-productDiscount-text{
+    color :#525252;
+    font-weight: 400;
+    margin-inline-end: 6px;
+}
+
+.basketPayment-productPrice-result,
+.basketPayment-productDiscount-result,
+.basketPayment-producTotal-result {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+
+.basketPayment-currency {
+    white-space: nowrap;
+}
+.basketPayment-section-footer{
+    width: auto;
+    margin-top: 20px;
+    padding: 4px 28px;
+    
+    display: flex;
+    flex-flow: column;
+    gap: 32px;
+}
+.basketPayment-producTotal-text{
+    font-weight: 700;
+    font-weight: bold;
+    font-size: 20px;
+    color: #1e1e1e;
+}
+
+.basketPayment-pay{
+    width: calc(100% - 48px);
+    height: 35px;
+    padding: 12px 20px;
+    background-color: #059669;
+    border-radius: 16px;
+
+    display: flex;
+    flex-flow: row;
+    justify-content: center;
+    align-items: center;
+    gap: 3.5px;
+}
+.basketPayment-pay-text{
+    color: #ffffff;
+    font-weight: 700;
+    font-weight: bold;
+    font-size: 16px;
+}
+.basketPayment-pay-icon{
+    height: 20px;
+    width: 20px;
+    background-image:url(../../assets/Icons/hyper/arrow-up-left-01.svg);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 100%;
+    color: #ffffff;
+}
