@@ -1,7 +1,7 @@
 import { html } from "../../../package/events/index.js";
 import { ProductCard } from "../ProductCard/productCard.js";
 
-export function ProductsCarousel({ id = "product-slider", title = "", products = [], moreText = "مشاهده همه", bgColor = "none", txColor="black"}) {
+export function ProductsCarousel({ id = "product-slider", title = "", products = [], moreText = "مشاهده همه", bgColor = "none", txColor="black", PdTitle="",image="store-03.svg"}) {
     const list = Array.isArray(products) ? products : (products.superMarket || []);
     const toAbsPath = (src) => {
         if (!src || /^(https?:|data:|\/)/.test(src)) return src;
@@ -39,6 +39,12 @@ export function ProductsCarousel({ id = "product-slider", title = "", products =
         <div id="holderProductSlider">
         <div id="productCardSlider">
         <section class="product-slider${bgColor === "red" ? " is-red" : ""}" id="${id}" data-shift="0">
+            <div class="product-slider-top">
+                <div class="image">
+                    <img src="/src/assets/Icons/hyper/${image}">
+                </div>
+                <div class="titleProducts">${PdTitle}</div>
+            </div>
             <div class="product-slider-head">
                 <h2 class="${txColor === "white" ? " is-white" : ""}">${title}</h2>
                 <a class="product-slider-more${txColor === "white" ? " is-white" : ""}" href="#">${moreText} <span aria-hidden="true">></span></a>
