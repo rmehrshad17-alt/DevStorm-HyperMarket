@@ -10,7 +10,7 @@ export async function LandingPage(){
 
     return`
         ${Header()}
-        <main style="min-height:100vh; display:flex; flex-direction:column; gap:70px">
+        <main style="min-height:100vh; display:flex; flex-flow:column; gap:20px">
             ${MainSlider(Banners)}
             ${ProductsCarousel({
                 id: "offer-slider",
@@ -22,7 +22,7 @@ export async function LandingPage(){
             ${ProductsCarousel({
                 id:"snacks",
                 title:"تنقلات و خوراکی های خوشمزه",
-                products: products.superMarket,
+                products: products.proteinProducts,
             })}
             ${ProductsCarousel({
                 id:"drinks",

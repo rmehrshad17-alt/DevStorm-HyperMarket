@@ -36,7 +36,7 @@ export function ProductsCarousel({ id = "product-slider", title = "", products =
     }
 
     return html`
-        <div id="holder">
+        <div id="holderProductSlider">
         <div id="productCardSlider">
         <section class="product-slider${bgColor === "red" ? " is-red" : ""}" id="${id}" data-shift="0">
             <div class="product-slider-head">
