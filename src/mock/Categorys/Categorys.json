@@ -1,0 +1,19 @@
+{
+"brand":[
+        {"id":1,"image":"Rectangle11.svg","title":"چی توز"},
+        {"id":2,"image":"Rectangle22.svg","title":"مینو"},
+        {"id":3,"image":"Rectangle33.svg","title":"میهن"},
+        {"id":4,"image":"Rectangle44.svg","title":"لادن"},
+        {"id":5,"image":"Rectangle55.svg","title":"کاله"},
+        {"id":6,"image":"Rectangle66.svg","title":"طبیعت"}
+],
+"category":[
+        {"id": 1, "image":"Rectangle.svg","title":"عنوان دسته بندی","count": 20},
+        {"id": 2, "image":"Rectangle1.svg","title":"مواد پروتئینی","count": 20},
+        {"id": 3, "image":"Rectangle2.svg","title":"دستمال و شوینده","count": 20},
+        {"id": 4, "image":"Rectangle3.svg","title":"لبنیات","count": 20},
+        {"id": 5, "image":"Rectangle4.svg","title":"خواربار","count": 20},
+        {"id": 6, "image":"Rectangle5.svg","title":"بهداشتی","count": 20},
+        {"id": 7, "image":"Rectangle6.svg","title":"چاشنی و افزودنی","count": 20}
+]
+}

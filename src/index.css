@@ -9,6 +9,7 @@
 @import url("./components/UI/PromotionalImages/PromotionalImages.css");
 @import url("./components/UI/ProductsCarousel/ProductsCarousel.css");
 @import url("./pages/basket/BasketPage.css");
+@import url("./components/UI/BrandCategory/BrandCategory.css");
 
 /* @font-face {
     font-family: market ;
