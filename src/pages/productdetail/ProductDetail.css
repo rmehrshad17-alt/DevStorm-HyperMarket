@@ -1,0 +1,127 @@
+.DetailPage{
+    width:1400px;
+    max-width:95%;
+    margin:200px auto 60px;
+    direction:rtl;
+    font-family:"IranSansWeb",sans-serif;
+}
+.DetailPage-card{
+    display:flex;
+    gap:24px;
+    align-items:center;
+    background:#fff;
+    border:1px solid #e5e7eb;
+    border-radius:16px;
+    padding:28px;
+    box-sizing:border-box;
+}
+.DetailPage-media{
+    flex:0 0 340px;
+    height:300px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:#fafafa;
+    border:1px solid #f0f0f0;
+    border-radius:12px;
+    overflow:hidden;
+}
+.DetailPage-media img{
+    width:100%;
+    height:100%;
+    object-fit:contain;
+}
+.DetailPage-info{
+    flex:1;
+}
+.DetailPage-category{
+    color:#059669;
+    font-size:13px;
+    margin:0 0 8px;
+}
+.DetailPage-info h1{
+    margin:0 0 12px;
+    font-size:26px;
+    color:#1e1e1e;
+}
+.DetailPage-price{
+    color:#F97316;
+    font-size:16px;
+}
+.DetailPage-price del{
+    color:#999;
+    margin-left:10px;
+    font-size:14px;
+}
+.DetailPage-desc{
+    color:#555;
+    line-height:1.9;
+    font-size:14px;
+}
+.DetailPage-qty{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin:20px 0;
+}
+.DetailPage-qtyBtn{
+    width:36px;
+    height:36px;
+    border:none;
+    border-radius:8px;
+    background:#F97316;
+    color:#fff;
+    font-size:20px;
+    cursor:pointer;
+}
+.DetailPage-qtyValue{
+    min-width:36px;
+    text-align:center;
+    border:1px solid #e5e7eb;
+    border-radius:8px;
+    padding:8px 0;
+}
+.DetailPage-actions{
+    display:flex;
+    gap:12px;
+}
+.DetailPage-btn{
+    flex:1;
+    padding:12px;
+    border-radius:10px;
+    font-family:inherit;
+    font-size:14px;
+    cursor:pointer;
+}
+.DetailPage-btn--buy{
+    background:#F97316;
+    color:#fff;
+    border:1px solid #F97316;
+}
+.DetailPage-btn--add{
+    background:#fff;
+    color:#059669;
+    border:1px solid #059669;
+}
+.DetailPage-empty{
+    background:#fff;
+    border:1px solid #e5e7eb;
+    border-radius:12px;
+    padding:40px;
+    text-align:center;
+}
+@media(max-width:900px){
+    .DetailPage-card{flex-direction:column}
+    .DetailPage-media{flex:none;width:100%}
+}
+
+@media(max-width:600px){
+    .DetailPage{margin-top:190px}
+    .DetailPage-actions{flex-direction:column}
+}
+.DetailPage .product-slider{
+    margin-top:36px;
+}
+.DetailPage .product-slider .product-card{
+    cursor:pointer;
+}
