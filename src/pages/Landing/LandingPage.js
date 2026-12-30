@@ -26,6 +26,7 @@ export async function LandingPage(){
             ${ProductsCarousel({
                 id: "offer-slider",
                 title: "تخفیف‌های شگفت‌انگیز",
+                category: "superMarket",
                 products: products.superMarket,  
                 bgColor:'red',
                 txColor:'white',
@@ -34,12 +35,14 @@ export async function LandingPage(){
             ${ProductsCarousel({
                 id:"snacks",
                 title:"تنقلات و خوراکی های خوشمزه",
+                category: "proteinProducts",
                 products: products.proteinProducts,
                 PdTitle:"تنقلات",
             })}
             ${ProductsCarousel({
                 id:"drinks",
                 title: "انواع نوشیدنی های مختلف",
+                category: "superMarket",
                 products: products.superMarket,
                 PdTitle:"نوشیدنی",
             })}
@@ -47,6 +50,7 @@ export async function LandingPage(){
             ${ProductsCarousel({
                 id:"makeUp-slider",
                 title:"انواع محصولات آرایشی و بهداشتی و مراقبت از بدن",
+                category: "cosmetic",
                 products: products.cosmetic,
                 PdTitle:"آرایشی و بهداشتی",
             })}
@@ -54,12 +58,14 @@ export async function LandingPage(){
             ${ProductsCarousel({
                 id:"fuits",
                 title: "میوه و سبزیجات",
+                category: "fruitsVegetables",
                 products: products.fruitsVegetables,
                 PdTitle:"میوه",
             })}
             ${ProductsCarousel({
                 id:"nut",
                 title: "آجیل و خشکبارها",
+                category: "nuts",
                 products: products.nuts,
                 PdTitle:"آجیل",
             })}

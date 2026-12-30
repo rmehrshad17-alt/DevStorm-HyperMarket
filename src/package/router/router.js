@@ -104,6 +104,7 @@ export const useNavigation = () => {
         const route = routName.startsWith("/") ? routName : `/${routName}`
         history.pushState(null, "", `#${route}`)
         rebuildWebPages()
+        
     }
 
     return navigation

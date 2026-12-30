@@ -1,6 +1,5 @@
 import { Header, Footer, ProductCard , basket } from "../../components/index.js";
 import { html } from "../../package/events/index.js";
-import { useNavigation } from "../../package/router/router.js";
 
 const products = import("../../mock/products/products.json", { with: { type: "json" } })
     .then((module) => module.default);
@@ -185,14 +184,13 @@ export function ProductPageGenerator(productsData, firstProductIndex = 0, pageSi
     Object.entries(productsData).forEach(([category, categoryProducts]) => {
         Object.values(categoryProducts).forEach((product) => {
             if (productIndex >= firstProductIndex && productIndex < firstProductIndex + pageSize) {
-                const navigate = useNavigation();
-                markup += html`<div class="ProductPage-cardLink" onclick=${() => navigate(`/product/${category}/${encodeURIComponent(product.id ?? product.name ?? productIndex)}`)}>${ProductCard({
+                markup += ProductCard({
                     ...product,
                     category,
                     image: new URL(product.img, new URL("../../mock/products/products.json", import.meta.url)).href,
                     realPrice: product.realprice,
                     price: product.discountedprice,
-                })}</div>`;
+                });
             }
             productIndex += 1;
         });

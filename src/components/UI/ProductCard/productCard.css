@@ -10,6 +10,12 @@
     box-shadow: 0 6px 18px rgba(30, 30, 30, 0.08);
     font-family: "IranSansWeb";
     direction: rtl;
+    cursor: pointer;
+}
+
+.product-card:focus-visible {
+    outline: 3px solid #059669;
+    outline-offset: 3px;
 }
 
 .product-card-image {

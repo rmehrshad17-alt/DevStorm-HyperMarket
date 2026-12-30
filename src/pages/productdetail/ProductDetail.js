@@ -88,13 +88,5 @@ export function initProductDetailEffects(){
   }));
   const onBasket=()=>{ const c=basket().reduce((t,i)=>t+Number(i.count||0),0);
     document.querySelectorAll(".smart-basket").forEach(el=>{el.classList.toggle("is-visible",c>0); const s=el.querySelector(".smart-basket-count"); if(s)s.textContent=c;}); };
-  const navigate = useNavigation();
-  const relatedPaths = (root.dataset.related || "").split(",").filter(Boolean);
-  root.querySelectorAll(".product-slider .product-card").forEach((card, i) => {
-    card.addEventListener("click", (e) => {
-      if (e.target.closest("button, a, input")) return;
-      if (relatedPaths[i]) navigate(`/product/${relatedPaths[i]}`);
-    });
-  });
   window.addEventListener("basketchange", onBasket);
 }

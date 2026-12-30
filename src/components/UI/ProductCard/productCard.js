@@ -1,4 +1,5 @@
 import { html } from "../../../package/events/index.js";
+import { useNavigation } from "../../../package/router/router.js";
 
 const favoritesStorageKey = "devstorm-favorite-products";
 
@@ -88,13 +89,21 @@ function BasketControls(productId, count) {
 
 
 export function ProductCard(product) {
+    const navigate = useNavigation();
     const discount = Number(product.discount ?? 0);
     const hasDiscount = discount > 0;
     const isFavorite = getFavoriteIds().includes(String(product.id));
     const count = getBasketCount(product.id);
+    const productId = product.id ?? product.name;
+    const openProduct = (event) => {
+        if (event.target.closest("button, a, input") || !product.category || productId == null) return;
+        navigate(`/product/${encodeURIComponent(product.category)}/${encodeURIComponent(productId)}`);
+    };
 
     return html`
-        <div class="product-card${hasDiscount ? " has-discount" : ""}">
+        <article class="product-card${hasDiscount ? " has-discount" : ""}" tabindex="0" onclick=${openProduct} onkeydown=${(event, card) => {
+            if (event.target === card) openProduct(event);
+        }}>
             ${hasDiscount ? `<div class="product-card-discount">
                 <span>${discount}%</span>
                 </div>` : ""}
@@ -121,6 +130,6 @@ export function ProductCard(product) {
                     </div>
                 </div>
             </div>
-        </div>
+        </article>
         `;
 }

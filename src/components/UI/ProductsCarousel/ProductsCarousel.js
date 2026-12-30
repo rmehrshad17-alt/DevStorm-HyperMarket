@@ -1,7 +1,7 @@
 import { html } from "../../../package/events/index.js";
 import { ProductCard } from "../ProductCard/productCard.js";
 
-export function ProductsCarousel({ id = "product-slider", title = "", products = [], moreText = "مشاهده همه", bgColor = "none", txColor="black", PdTitle="",image="store-03.svg"}) {
+export function ProductsCarousel({ id = "product-slider", title = "", products = [], category = "", moreText = "مشاهده همه", bgColor = "none", txColor="black", PdTitle="",image="store-03.svg"}) {
     const list = Array.isArray(products) ? products : (products.superMarket || []);
     const toAbsPath = (src) => {
         if (!src || /^(https?:|data:|\/)/.test(src)) return src;
@@ -9,6 +9,7 @@ export function ProductsCarousel({ id = "product-slider", title = "", products =
     };
     const normalized = list.map((p) => ({
         ...p,
+        category: p.category || category,
         image: toAbsPath(p.image || p.img),
         price: p.price ?? p.discountedprice,
         realPrice: p.realPrice ?? p.realprice,

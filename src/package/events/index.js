@@ -23,7 +23,7 @@ export const html = (strings, ...values) => {
     return out
 }
 
-export const initEvents = (root = document, types = ["click", "input", "change", "submit"]) => {
+export const initEvents = (root = document, types = ["click", "input", "change", "submit", "keydown"]) => {
     types.forEach((type) => {
         root.addEventListener(type, (e) => {
             const attr = `data-on-${type}`
