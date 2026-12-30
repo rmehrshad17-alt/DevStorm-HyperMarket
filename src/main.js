@@ -5,7 +5,7 @@ import {ProductPage,
      LandingPage , 
      initLandingPageEffects,
      BasketPage ,
-     initBasketPageEffects} from "./pages/index.js"
+     initBasketPageEffects, ProductDetailPage, initProductDetailEffects} from "./pages/index.js"
      
 createBrowserRouter([
     { path: "/",
@@ -20,9 +20,13 @@ createBrowserRouter([
     onRender: ({ productKind }) => initProductPageEffects(productKind)
     },
     {
+        path:"/product/:category/:productId",
+        element: ({category,productId}) => ProductDetailPage({category,productId}),
+        onRender: () => initProductDetailEffects()
+    },
+    {
         path:"/basket",
         element:({basketProducts}) => BasketPage(basketProducts),
         onRender:({basketProducts}) => initBasketPageEffects(basketProducts)
     }
 ])
-
