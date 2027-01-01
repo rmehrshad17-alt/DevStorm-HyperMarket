@@ -9,7 +9,7 @@ export function ProductsCarousel({ id = "product-slider", title = "", products =
     };
     const normalized = list.map((p) => ({
         ...p,
-        category: p.category || category,
+        category: category || p.category,
         image: toAbsPath(p.image || p.img),
         price: p.price ?? p.discountedprice,
         realPrice: p.realPrice ?? p.realprice,

@@ -1,5 +1,6 @@
 import { Header, Footer, ProductCard , basket } from "../../components/index.js";
 import { html } from "../../package/events/index.js";
+import { useNavigation } from "../../package/router/router.js";
 
 const products = import("../../mock/products/products.json", { with: { type: "json" } })
     .then((module) => module.default);
@@ -28,9 +29,10 @@ function updateSmartBasketVisibility() {
 }
 
 function basketFinal() {
+    const navigate = useNavigation();
     const itemCount = basket().reduce((total, item) => total + Number(item.count || 0), 0);
     return html`
-        <button type="button" aria-label="انتقال به سبد خرید" aria-live="polite" aria-hidden="${itemCount === 0}" class="smart-basket${itemCount > 0 ? " is-visible" : ""}">
+        <button type="button" aria-label="انتقال به سبد خرید" aria-live="polite" aria-hidden="${itemCount === 0}" class="smart-basket${itemCount > 0 ? " is-visible" : ""}" onclick=${() => navigate("/basket")}>
             <span class="smart-basket-icon" aria-hidden="true"></span>
             <span class="smart-basket-label">مشاهده سبد خرید</span>
             <span class="smart-basket-count">${itemCount}</span>

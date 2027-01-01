@@ -1,4 +1,4 @@
-import { Footer, Header, ProductCard, ProductsCarousel, basket } from "../../components/index.js";
+import { Footer, Header, ProductCard, ProductsCarousel, basket, changeBasket } from "../../components/index.js";
 import { html } from "../../package/events/index.js";
 import { useNavigation } from "../../package/router/router.js";
 
@@ -34,8 +34,7 @@ export async function ProductDetailPage({ category, productId } = {}){
   const navigate = useNavigation();
   let qty = 1;
   const addToBasket = () => {
-    try{ basket({...product, category:foundCategory, count:qty}); }catch(e){ console.error(e); }
-    window.dispatchEvent(new Event("basketchange"));
+    try{ changeBasket({ ...product, id: product.id ?? product.name, category: foundCategory }, qty); }catch(e){ console.error(e); }
   };
   const itemCount = basket().reduce((t,i)=>t+Number(i.count||0),0);
   const related = Object.values(data[foundCategory]||{}).filter(p=>p!==product).slice(0,5);

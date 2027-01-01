@@ -1,7 +1,6 @@
 .BasketPage {
-	/* border: 1px solid green; */
 	width: min(1400px,95%);
-	margin: 250px auto 60px;
+    margin: 190px auto 60px;
 	direction: rtl;
 }
 .BasketPage-layout{
@@ -10,19 +9,23 @@
     gap:24px;
 }
 .basketProductCards-section {
-    height:400px;
+    min-height: 400px;
 	width: 100%;
     max-width: 1000px;
-    min-width: none;
-	min-width: 240px;
+    min-width: 0;
 	padding: 28px;
 	box-sizing: border-box;
 	background-color: #fff;
 	border: 1px solid #e5e7eb;
 	border-radius: 20px;
 }
+.basketPage-title {
+    margin: 0 0 22px;
+    color: #1e1e1e;
+    font-size: 22px;
+}
 .basketPage-products-result{
-    height: calc(100% - 56px);
+    max-height: 620px;
     padding-inline-end: 8px;
     overflow-y: auto;
     scrollbar-gutter: stable;
@@ -31,7 +34,40 @@
 
     display: flex;
     flex-flow: column;
-    gap: 20px;
+    gap: 14px;
+}
+.basketPage-products-result .product-card {
+    display: grid;
+    grid-template-columns: minmax(140px, 190px) minmax(0, 1fr);
+    align-items: stretch;
+    width: 100%;
+    min-height: 190px;
+    overflow: visible;
+    cursor: default;
+    box-shadow: none;
+}
+.basketPage-products-result .product-card-image {
+    height: 100%;
+    min-height: 190px;
+    background: #f8faf9;
+    object-fit: contain;
+}
+.basketPage-products-result .product-card-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+}
+.basketPage-products-result .product-card-description-row {
+    margin-bottom: 12px;
+}
+.basketPage-empty,
+.basketPage-loading {
+    margin: 0;
+    padding: 32px 16px;
+    color: #6b7280;
+    text-align: center;
+    line-height: 1.9;
 
 }
 .basketPayment-section{
@@ -118,6 +154,9 @@
     align-items: center;
     gap: 3.5px;
 }
+.basketPayment-pay[aria-disabled="true"] {
+    opacity: 0.55;
+}
 .basketPayment-pay-text{
     color: #ffffff;
     font-weight: 700;
@@ -143,5 +182,38 @@
     .basketPayment-section {
         width: 100%;
         max-width: none;
+    }
+}
+
+@media (max-width: 600px) {
+    .BasketPage {
+        width: min(100% - 24px, 520px);
+        margin-top: 150px;
+    }
+
+    .basketProductCards-section {
+        padding: 18px 14px;
+    }
+
+    .basketPage-products-result .product-card {
+        grid-template-columns: 100px minmax(0, 1fr);
+        min-height: 170px;
+    }
+
+    .basketPage-products-result .product-card-image {
+        min-height: 170px;
+    }
+
+    .basketPage-products-result .product-card-content {
+        padding: 12px 10px;
+    }
+
+    .basketPage-products-result .product-card-footer {
+        align-items: flex-end;
+        flex-direction: column;
+    }
+
+    .basketPayment-section {
+        min-width: 0;
     }
 }

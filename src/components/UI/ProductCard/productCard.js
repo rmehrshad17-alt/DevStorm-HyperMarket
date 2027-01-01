@@ -24,11 +24,43 @@ function toggleFavorite(productId, button) {
     button.setAttribute("aria-pressed", String(!isFavorite));
 }
 
-const basketstorageKey = "devstorm-basket-products";
+const basketStorageKey = "devstorm-basket-products";
+const currentUserStorageKey = "devstorm-current-user";
+
+function getBasketStorageKey() {
+    try {
+        const savedUser = localStorage.getItem(currentUserStorageKey);
+        if (!savedUser) return `${basketStorageKey}:guest`;
+
+        let user = savedUser;
+        try {
+            user = JSON.parse(savedUser);
+        } catch {
+            // A plain string user identifier is supported as well.
+        }
+
+        const userId = typeof user === "object" && user !== null
+            ? user.id ?? user.email ?? user.username
+            : user;
+        return userId ? `${basketStorageKey}:${encodeURIComponent(String(userId))}` : `${basketStorageKey}:guest`;
+    } catch {
+        return `${basketStorageKey}:guest`;
+    }
+}
 
 export function basket() {
     try {
-        const savedBasket = JSON.parse(localStorage.getItem(basketstorageKey) || "[]");
+        const storageKey = getBasketStorageKey();
+        let savedBasket = JSON.parse(localStorage.getItem(storageKey) || "null");
+        if (savedBasket === null) {
+            const legacyBasket = localStorage.getItem(basketStorageKey);
+            savedBasket = legacyBasket && storageKey.endsWith(":guest")
+                ? JSON.parse(legacyBasket)
+                : [];
+            if (storageKey.endsWith(":guest") && savedBasket.length) {
+                localStorage.setItem(storageKey, JSON.stringify(savedBasket));
+            }
+        }
         return Array.isArray(savedBasket) ? savedBasket : [];
     }
     catch {
@@ -41,7 +73,7 @@ function getBasketCount(productId) {
     return Number(basketItem?.count || 0);
 }
 
-function updateBasket(productId, change, controls) {
+function updateBasket(productId, change) {
     const id = String(productId);
     const basketItems = basket();
     const basketItem = basketItems.find((item) => String(item.id) === id);
@@ -52,9 +84,13 @@ function updateBasket(productId, change, controls) {
         updatedBasket.push({ id, count });
     }
 
-    localStorage.setItem(basketstorageKey, JSON.stringify(updatedBasket));
+    localStorage.setItem(getBasketStorageKey(), JSON.stringify(updatedBasket));
     window.dispatchEvent(new CustomEvent("basketchange"));
-    controls.innerHTML = BasketControls(id, count);
+}
+
+export function changeBasket(product, change = 1) {
+    if (!product?.id || !Number.isFinite(Number(change))) return;
+    updateBasket(product.id, Number(change));
 }
 
 function BasketButton(productId, change, text, label, isAddButton = false) {
@@ -63,11 +99,7 @@ function BasketButton(productId, change, text, label, isAddButton = false) {
             class="${isAddButton ? "product-card-button" : "product-card-countButton"}"
             type="button"
             aria-label="${label}"
-            onclick=${(event, button) => updateBasket(
-                productId,
-                change,
-                button.closest(".product-card-basket"),
-            )}
+            onclick=${() => updateBasket(productId, change)}
         >${text}</button>
     `;
 }
@@ -93,8 +125,8 @@ export function ProductCard(product) {
     const discount = Number(product.discount ?? 0);
     const hasDiscount = discount > 0;
     const isFavorite = getFavoriteIds().includes(String(product.id));
-    const count = getBasketCount(product.id);
     const productId = product.id ?? product.name;
+    const count = getBasketCount(productId);
     const openProduct = (event) => {
         if (event.target.closest("button, a, input") || !product.category || productId == null) return;
         navigate(`/product/${encodeURIComponent(product.category)}/${encodeURIComponent(productId)}`);
@@ -125,11 +157,26 @@ export function ProductCard(product) {
                         ${hasDiscount ? `<span class="product-card-real-price">${product.realPrice} تومان</span>` : ""}
                         <span class="product-card-discount-price">${product.price} تومان</span>
                     </div>
-                    <div class="product-card-basket">
-                        ${BasketControls(product.id, count)}
+                    <div class="product-card-basket" data-product-id="${productId}">
+                        ${BasketControls(productId, count)}
                     </div>
                 </div>
             </div>
         </article>
         `;
 }
+
+function syncProductCardCounts() {
+    document.querySelectorAll(".product-card-basket[data-product-id]").forEach((controls) => {
+        const productId = controls.dataset.productId;
+        controls.innerHTML = BasketControls(productId, getBasketCount(productId));
+    });
+}
+
+window.addEventListener("basketchange", syncProductCardCounts);
+window.addEventListener("storage", (event) => {
+    if (event.key === getBasketStorageKey() || event.key === currentUserStorageKey) {
+        syncProductCardCounts();
+        window.dispatchEvent(new CustomEvent("basketchange"));
+    }
+});
