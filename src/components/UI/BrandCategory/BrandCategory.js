@@ -1,9 +1,13 @@
 import { html } from "../../../package/events/index.js";
+import { useNavigation } from "../../../package/router/router.js";
+import { normalizeBrandName, normalizeProductCatalog } from "../../../package/products/productMetadata.js";
+
 
 const CATEGORY_IMAGE_BASE = "/src/assets/Icons/hyper/category/";
 
 export function BrandCategory({ id = "product-slider", title = "", categorys = [], moreText = "مشاهده همه", PdTitle="",image="store-03.svg" , shape="circle"}){
 
+    const navigate = useNavigation(); 
     const list = Array.isArray(categorys) ? categorys : (categorys.category || categorys.brand || []);
 
     const toAbsPath = (src) => {
@@ -21,12 +25,30 @@ export function BrandCategory({ id = "product-slider", title = "", categorys = [
 
     const isRectangle = shape === "rectangle";
 
+    const navigateToBrand = async (brandName) => {
+        const canonicalBrand = normalizeBrandName(brandName);
+        try {
+            const productsModule = await import("../../../mock/products/products.json", { with: { type: "json" } });
+            const catalog = normalizeProductCatalog(productsModule.default);
+            const matchingKinds = Object.entries(catalog)
+                .filter(([, products]) => products.some((product) =>
+                    normalizeBrandName(product.brand) === canonicalBrand,
+                ))
+                .map(([kind]) => kind);
+            const productKind = matchingKinds.length === 1 ? matchingKinds[0] : "all";
+            navigate(`/products/${productKind}?brand=${encodeURIComponent(canonicalBrand)}`);
+        } catch (error) {
+            console.error("Unable to resolve brand products:", error);
+            navigate(`/products/all?brand=${encodeURIComponent(canonicalBrand)}`);
+        }
+    };
+
     const CategoryCard = (category) => html`
-        <a class="category-card${isRectangle ? " is-rectangle" : ""}" href="#">
+        <button class="category-card${isRectangle ? " is-rectangle" : ""}" type="button" aria-label="${isRectangle ? `مشاهده محصولات برند ${category.title}` : category.title}" onclick=${() => isRectangle && navigateToBrand(category.title)}>
             ${category.image ? html`<img class="category-card-img${isRectangle ? " is-rectangle" : ""}" src="${category.image}" alt="${category.title}">` : ""}
             ${!isRectangle && category.title ? html`<span class="category-card-title">${category.title}</span>` : ""}
             ${!isRectangle && category.count !== "" && category.count != null ? html`<span class="category-card-count">(${category.count} محصول)</span>` : ""}
-        </a>
+        </button>
     `;
 
     return html`
@@ -41,7 +63,7 @@ export function BrandCategory({ id = "product-slider", title = "", categorys = [
                     </div>
                     <div class="category-slider-head">
                         <h2>${title}</h2>
-                        <a class="category-slider-more" href="#">${moreText} <span aria-hidden="true">></span></a>
+                        <a class="category-slider-more" href="#" onclick=${(event) => { event.preventDefault(); navigate("/products/all"); }}>${moreText} <span aria-hidden="true">←</span></a>
                     </div>
 
                     <div class="category-slider-viewport">

@@ -36,7 +36,24 @@
     font-family: "IranSansWeb", sans-serif;
 }
 .product-slider.is-red{
-    background: rgba(239, 68, 68, 1);
+    isolation: isolate;
+    background: #ef4444;
+}
+.product-slider.is-red::before {
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    background-image: url("../../../assets/Images/slider-bg-pattern.png");
+    background-repeat: repeat;
+    background-size: 100%;
+    content: "";
+    opacity: 1;
+    mix-blend-mode: screen;
+    pointer-events: none;
+}
+.product-slider.is-red > * {
+    position: relative;
+    z-index: 1;
 }
 .product-slider > .product-slider-top{
     /* border: 1px solid red; */
@@ -73,17 +90,60 @@
     font-weight: 700;
 }
 .product-slider-more{
-    color: rgba(115, 115, 115, 1);
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 6px 8px 6px 14px;
+    color: #047857;
+    background: linear-gradient(135deg, #fff, #f0fdf4);
+    border: 1px solid #bbf7d0;
+    border-radius: 999px;
+    box-shadow: 0 3px 10px rgba(4, 120, 87, 0.08);
     font-size: 13px;
+    font-weight: 700;
     text-decoration: none;
-    opacity: 0.9;
+    transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+.product-slider-more > span {
+    display: grid;
+    width: 25px;
+    height: 25px;
+    place-items: center;
+    color: #fff;
+    background: #059669;
+    border-radius: 50%;
+    font-size: 16px;
+    line-height: 1;
+    transition: transform 0.2s ease;
 }
 .product-slider-head h2.is-white,
 .product-slider-more.is-white{
     color: rgba(255, 255, 255, 1);
 }
-.product-slider-more:hover{
-    opacity: 1;
+.product-slider-more.is-white {
+    background: rgba(255, 255, 255, 0.14);
+    border-color: rgba(255, 255, 255, 0.45);
+    box-shadow: none;
+}
+.product-slider-more.is-white > span {
+    color: #b91c1c;
+    background: #fff;
+}
+.product-slider-more:hover {
+    color: #065f46;
+    background: #ecfdf5;
+    border-color: #6ee7b7;
+    box-shadow: 0 6px 16px rgba(4, 120, 87, 0.14);
+    transform: translateY(-1px);
+}
+.product-slider-more:hover > span {
+    transform: translateX(-2px);
+}
+.product-slider-more.is-white:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.24);
+    border-color: rgba(255, 255, 255, 0.75);
+    box-shadow: none;
 }
 .product-slider-viewport{
     overflow: hidden;

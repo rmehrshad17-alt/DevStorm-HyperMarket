@@ -1,6 +1,7 @@
 import { Header, Footer, ProductCard , basket } from "../../components/index.js";
 import { html } from "../../package/events/index.js";
 import { useNavigation } from "../../package/router/router.js";
+import { normalizeBrandName, normalizeProductCatalog } from "../../package/products/productMetadata.js";
 
 const products = import("../../mock/products/products.json", { with: { type: "json" } })
     .then((module) => module.default);
@@ -52,6 +53,14 @@ export function ProductPage(productKind = "all"){
                         <input type="checkbox" class="ProductPage-DiscountFilter">
                         <span>فقط محصولات تخفیف‌دار</span>
                     </label>
+                    <fieldset class="ProductPage-filterGroup">
+                        <legend>دسته‌بندی محصولات</legend>
+                        <div class="ProductPage-categoryOptions"><span class="ProductPage-filterLoading">در حال دریافت...</span></div>
+                    </fieldset>
+                    <fieldset class="ProductPage-filterGroup">
+                        <legend>برند محصولات</legend>
+                        <div class="ProductPage-brandOptions"><span class="ProductPage-filterLoading">در حال دریافت...</span></div>
+                    </fieldset>
                 </aside>
 
                 <section class="ProductPage-results" aria-label="محصولات">
@@ -93,11 +102,19 @@ export function initProductPageEffects(productKind = "all") {
     const productsContainer = productPage.querySelector(".ProductPage-products");
     const paginationContainer = productPage.querySelector(".ProductPage-pagination");
     const discountFilter = productPage.querySelector(".ProductPage-DiscountFilter");
+    const categoryOptions = productPage.querySelector(".ProductPage-categoryOptions");
+    const brandOptions = productPage.querySelector(".ProductPage-brandOptions");
     const resultCount = productPage.querySelector(".ProductPage-resultCount");
     const pageSize = 8;
     let productsData = {};
     let currentPage = 1;
     let selectedCategories = productKind === "all" ? [] : [productKind];
+    let selectedProductCategories = [];
+    const routeQuery = window.location.hash.includes("?")
+        ? window.location.hash.slice(window.location.hash.indexOf("?") + 1)
+        : window.location.search.slice(1);
+    const initialBrand = new URLSearchParams(routeQuery).get("brand");
+    let selectedBrands = initialBrand ? [initialBrand] : [];
 
 
     const getFilteredProducts = () => {
@@ -106,7 +123,39 @@ export function initProductPageEffects(productKind = "all") {
             productsData,
             discountFilter.checked ? "discount" : "",
             categories,
+            selectedProductCategories,
+            selectedBrands,
         );
+    };
+
+    const updateTaxonomyFilters = () => {
+        const kinds = selectedCategories.length ? selectedCategories : Object.keys(productsData);
+        const visibleProducts = kinds.flatMap((kind) => productsData[kind] || []);
+        const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (character) => ({
+            "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+        })[character]);
+        const setOptions = (container, values, selectedValues, groupName, keepUnavailable = false, normalizeValue = (value) => value) => {
+            const availableValues = [...new Set([...values, ...(keepUnavailable ? selectedValues : [])])]
+                .sort((a, b) => a.localeCompare(b, "fa"));
+            if (keepUnavailable) {
+                selectedValues.splice(0, selectedValues.length, ...selectedValues.map((selectedValue) =>
+                    availableValues.find((availableValue) => normalizeValue(availableValue) === normalizeValue(selectedValue)) || selectedValue,
+                ));
+            } else {
+                selectedValues.splice(0, selectedValues.length, ...selectedValues.filter((value) => availableValues.includes(value)));
+            }
+            container.innerHTML = availableValues.length
+                ? availableValues.map((value, index) => `
+                    <label class="ProductPage-checkOption" for="${groupName}-${index}">
+                        <input id="${groupName}-${index}" type="checkbox" value="${escapeHtml(value)}" ${selectedValues.includes(value) ? "checked" : ""}>
+                        <span>${escapeHtml(value)}</span>
+                    </label>
+                `).join("")
+                : '<span class="ProductPage-filterLoading">دسته‌ای موجود نیست</span>';
+        };
+
+        setOptions(categoryOptions, visibleProducts.map((product) => product.category), selectedProductCategories, "product-category");
+        setOptions(brandOptions, visibleProducts.map((product) => product.brand), selectedBrands, "product-brand", true, normalizeBrandName);
     };
 
     const renderPagination = (pageCount) => {
@@ -154,6 +203,16 @@ export function initProductPageEffects(productKind = "all") {
         currentPage = 1;
         renderProducts();
     });
+    const onTaxonomyChange = (event, selectedValues, container) => {
+        const checkbox = event.target.closest('input[type="checkbox"]');
+        if (!checkbox || !container.contains(checkbox)) return;
+        selectedValues.splice(0, selectedValues.length);
+        container.querySelectorAll('input[type="checkbox"]:checked').forEach((input) => selectedValues.push(input.value));
+        currentPage = 1;
+        renderProducts();
+    };
+    categoryOptions.addEventListener("change", (event) => onTaxonomyChange(event, selectedProductCategories, categoryOptions));
+    brandOptions.addEventListener("change", (event) => onTaxonomyChange(event, selectedBrands, brandOptions));
 
     paginationContainer.addEventListener("click", (event) => {
         const button = event.target.closest("button[data-page]");
@@ -169,7 +228,8 @@ export function initProductPageEffects(productKind = "all") {
 
     products
         .then((data) => {
-            productsData = data;
+            productsData = normalizeProductCatalog(data);
+            updateTaxonomyFilters();
             renderProducts();
         })
         .catch((error) => {
@@ -201,7 +261,7 @@ export function ProductPageGenerator(productsData, firstProductIndex = 0, pageSi
     return markup;
 }
 
-export function ProductPageGeneratorFilters(productsData, productFilter = "", productKind = "all") {
+export function ProductPageGeneratorFilters(productsData, productFilter = "", productKind = "all", selectedCategory = [], selectedBrand = []) {
     const filteredProducts = {};
     const selectedCategories = productKind === "all"
         ? Object.keys(productsData)
@@ -210,7 +270,9 @@ export function ProductPageGeneratorFilters(productsData, productFilter = "", pr
     selectedCategories.forEach((category) => {
         const categoryProducts = Object.fromEntries(
             Object.entries(productsData[category] || {}).filter(([, product]) =>
-                productFilter !== "discount" || Number(product.discount) > 0,
+                (productFilter !== "discount" || Number(product.discount) > 0)
+                && (!selectedCategory.length || selectedCategory.includes(product.category))
+                && (!selectedBrand.length || selectedBrand.some((brand) => normalizeBrandName(brand) === normalizeBrandName(product.brand))),
             ),
         );
 

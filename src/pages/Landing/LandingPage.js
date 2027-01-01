@@ -30,7 +30,8 @@ export async function LandingPage(){
                 products: products.superMarket,  
                 bgColor:'red',
                 txColor:'white',
-                PdTitle:'تخفیف ها',
+                PdTitle:'',
+                image:''
             })}
             ${ProductsCarousel({
                 id:"snacks",

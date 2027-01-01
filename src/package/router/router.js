@@ -80,17 +80,31 @@ export const rebuildWebPages = async () => {
     if (!rootElement) return
 
     const currentRenderId = ++renderId
-    rootElement.innerHTML = ""
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" })
+    rootElement.classList.remove("route-ready")
+    rootElement.classList.add("route-loading")
+    rootElement.innerHTML = `
+        <div class="route-loader" role="status" aria-live="polite">
+            <span class="route-loader-spinner" aria-hidden="true"></span>
+            <span>در حال بارگذاری صفحه...</span>
+        </div>
+    `
 
     const matchedRoute = initialRoutData
         .map((item) => ({ item, params: getRouteParams(item.path, pathName) }))
         .find((match) => match.params !== null)
-    if (!matchedRoute) return
+    if (!matchedRoute) {
+        rootElement.innerHTML = ""
+        rootElement.classList.remove("route-loading")
+        return
+    }
 
     const { item: rout, params } = matchedRoute
     const pageContent = await rout.element(params)
     if (currentRenderId === renderId) {
         rootElement.innerHTML = pageContent
+        rootElement.classList.remove("route-loading")
+        rootElement.classList.add("route-ready")
         rout.onRender?.(params)
     }
 }

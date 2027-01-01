@@ -45,6 +45,14 @@
     overflow: visible;
     cursor: default;
     box-shadow: none;
+    animation: basket-row-enter 0.24s ease both;
+}
+.basketPage-products-result .product-card.is-removing {
+    animation: basket-row-remove 0.2s ease both;
+    pointer-events: none;
+}
+.basketProductCards-section .product-card-remove {
+    display: inline-flex;
 }
 .basketPage-products-result .product-card-image {
     height: 100%;
@@ -215,5 +223,37 @@
 
     .basketPayment-section {
         min-width: 0;
+    }
+}
+.basketPage-favorites {
+    margin-top: 32px;
+    padding: 24px;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 20px;
+}
+.basketPage-favorites > h2 {
+    margin: 0 0 18px;
+    color: #1e1e1e;
+    font-size: 20px;
+}
+.basketPage-favorites-slider .product-slider {
+    margin: 0;
+}
+
+@keyframes basket-row-enter {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes basket-row-remove {
+    to { opacity: 0; transform: translateX(-18px) scale(0.98); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .basketPage-products-result .product-card,
+    .basketPage-products-result .product-card.is-removing {
+        animation-duration: 0.01ms;
     }
 }

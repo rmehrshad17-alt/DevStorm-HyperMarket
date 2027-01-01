@@ -70,10 +70,41 @@
     font-weight: 700;
 }
 .category-slider-more{
-    color: rgba(115, 115, 115, 1);
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 6px 8px 6px 14px;
+    color: #047857;
+    background: linear-gradient(135deg, #fff, #f0fdf4);
+    border: 1px solid #bbf7d0;
+    border-radius: 999px;
+    box-shadow: 0 3px 10px rgba(4, 120, 87, 0.08);
     font-size: 13px;
+    font-weight: 700;
     text-decoration: none;
-    opacity: 0.9;
+    transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+.category-slider-more > span {
+    display: grid;
+    width: 25px;
+    height: 25px;
+    place-items: center;
+    color: #fff;
+    background: #059669;
+    border-radius: 50%;
+    font-size: 16px;
+    line-height: 1;
+    transition: transform 0.2s ease;
+}
+.category-slider-more:hover {
+    color: #065f46;
+    background: #ecfdf5;
+    border-color: #6ee7b7;
+    box-shadow: 0 6px 16px rgba(4, 120, 87, 0.14);
+    transform: translateY(-1px);
+}
+.category-slider-more:hover > span {
+    transform: translateX(-2px);
 }
 .category-slider-viewport{
     overflow-x: auto;
@@ -100,6 +131,15 @@
     color: rgba(30, 30, 30, 1);
     font-family: "IranSansWeb", sans-serif;
     text-align: center;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    font: inherit;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+.category-card:hover {
+    transform: translateY(-3px);
 }
 .category-card-img{
     /* border: 1px solid red; */

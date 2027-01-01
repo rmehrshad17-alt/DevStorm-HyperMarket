@@ -1,10 +1,13 @@
-import { Header, Footer, ProductCard, basket } from "../../components/index.js";
+import { Header, Footer, ProductCard, ProductsCarousel, basket, getFavoriteIds } from "../../components/index.js";
 import { html } from "../../package/events/index.js";
+import { normalizeProductCatalog } from "../../package/products/productMetadata.js";
 
 const productsPromise = import("../../mock/products/products.json", { with: { type: "json" } })
     .then((module) => module.default);
 const formatPrice = (value) => Number(value || 0).toLocaleString("fa-IR");
 let activeBasketChangeHandler;
+let activeFavoriteChangeHandler;
+let basketRenderTimer;
 
 export function BasketPage(){
     return html`
@@ -53,6 +56,12 @@ export function BasketPage(){
                     </div>
                 </aside>
             </div>
+            <section class="basketPage-favorites" aria-label="محصولات مورد علاقه">
+                <h2>محصولات مورد علاقه شما</h2>
+                <div class="basketPage-favorites-slider">
+                    <p class="basketPage-empty">در حال دریافت علاقه‌مندی‌ها...</p>
+                </div>
+            </section>
         </main>
         ${Footer()}
     `;
@@ -65,15 +74,42 @@ export function initBasketPageEffects(){
     if (activeBasketChangeHandler) {
         window.removeEventListener("basketchange", activeBasketChangeHandler);
     }
+    if (activeFavoriteChangeHandler) {
+        window.removeEventListener("favoritechange", activeFavoriteChangeHandler);
+    }
 
     const productsContainer = basketPage.querySelector(".basketPage-products-result");
-    const renderBasket = (catalog) => {
+    const favoritesContainer = basketPage.querySelector(".basketPage-favorites-slider");
+    let normalizedCatalog = {};
+    const renderFavorites = () => {
+        const favoriteIds = new Set(getFavoriteIds().map(String));
+        const favorites = Object.values(normalizedCatalog)
+            .flat()
+            .filter((product) => favoriteIds.has(String(product.id)))
+            .map((product) => ({
+                ...product,
+                image: new URL(product.img, new URL("../../mock/products/products.json", import.meta.url)).href,
+                realPrice: product.realPrice ?? product.realprice,
+                price: product.price ?? product.discountedprice,
+            }));
+
+        favoritesContainer.innerHTML = favorites.length
+            ? ProductsCarousel({
+                id: "basket-favorites-slider",
+                title: "محصولات منتخب شما",
+                PdTitle: "علاقه‌مندی‌ها",
+                products: favorites,
+            })
+            : '<p class="basketPage-empty">هنوز محصولی را به علاقه‌مندی‌ها اضافه نکرده‌اید.</p>';
+    };
+
+    const renderBasket = () => {
         const catalogById = new Map();
-        Object.entries(catalog).forEach(([category, items]) => {
-            Object.values(items).forEach((product) => {
+        Object.entries(normalizedCatalog).forEach(([kind, items]) => {
+            items.forEach((product) => {
                 catalogById.set(String(product.id), {
                     ...product,
-                    category,
+                    category: kind,
                     image: new URL(product.img, new URL("../../mock/products/products.json", import.meta.url)).href,
                     realPrice: product.realPrice ?? product.realprice,
                     price: product.price ?? product.discountedprice,
@@ -106,14 +142,28 @@ export function initBasketPageEffects(){
 
     productsContainer.innerHTML = '<p class="basketPage-loading">در حال دریافت سبد خرید...</p>';
     productsPromise
-        .then(renderBasket)
+        .then((catalog) => {
+            normalizedCatalog = normalizeProductCatalog(catalog);
+            renderBasket();
+            renderFavorites();
+        })
         .catch((error) => {
             console.error("Unable to load basket products:", error);
             productsContainer.innerHTML = '<p class="basketPage-empty">بارگذاری محصولات سبد خرید ناموفق بود. صفحه را دوباره بارگذاری کنید.</p>';
         });
 
-    activeBasketChangeHandler = () => {
-        productsPromise.then(renderBasket);
+    activeBasketChangeHandler = (event) => {
+        clearTimeout(basketRenderTimer);
+        if (event.detail?.removedCount) {
+            const removedCard = [...productsContainer.querySelectorAll(".product-card")]
+                .find((card) => card.querySelector(`.product-card-basket[data-product-id="${CSS.escape(String(event.detail.id))}"]`));
+            removedCard?.classList.add("is-removing");
+            basketRenderTimer = window.setTimeout(renderBasket, 200);
+            return;
+        }
+        renderBasket();
     };
+    activeFavoriteChangeHandler = renderFavorites;
     window.addEventListener("basketchange", activeBasketChangeHandler);
+    window.addEventListener("favoritechange", activeFavoriteChangeHandler);
 }

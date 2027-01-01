@@ -32,8 +32,8 @@ export async function ProductDetailPage({ category, productId } = {}){
   return html`${Header()}<main class="DetailPage"><p class="DetailPage-empty">محصول پیدا نشد.</p></main>${Footer()}`;
   }
   const navigate = useNavigation();
-  let qty = 1;
   const addToBasket = () => {
+    const qty = Math.max(1, Number(document.querySelector(".DetailPage")?.dataset.quantity) || 1);
     try{ changeBasket({ ...product, id: product.id ?? product.name, category: foundCategory }, qty); }catch(e){ console.error(e); }
   };
   const itemCount = basket().reduce((t,i)=>t+Number(i.count||0),0);
@@ -43,7 +43,7 @@ export async function ProductDetailPage({ category, productId } = {}){
 
   return html`
     ${Header()}
-    <main class="DetailPage" data-category="${foundCategory}" data-related="${related.map(p=>`${foundCategory}/${encodeURIComponent(p.id ?? p.name ?? "")}`).join(",")}">
+    <main class="DetailPage" data-category="${foundCategory}" data-quantity="1" data-related="${related.map(p=>`${foundCategory}/${encodeURIComponent(p.id ?? p.name ?? "")}`).join(",")}">
       <section class="DetailPage-card">
         <div class="DetailPage-media"><img src="${imgUrl(product)}" alt="${product.name||""}"></div>
         <div class="DetailPage-info">
@@ -80,12 +80,17 @@ export async function ProductDetailPage({ category, productId } = {}){
 
 export function initProductDetailEffects(){
   const root=document.querySelector(".DetailPage"); if(!root) return;
-  const val=root.querySelector(".DetailPage-qtyValue"); let qty=1;
+  if (activeDetailBasketHandler) window.removeEventListener("basketchange", activeDetailBasketHandler);
+  const val=root.querySelector(".DetailPage-qtyValue");
+  let qty=Math.max(1, Number(root.dataset.quantity) || 1);
   root.querySelectorAll(".DetailPage-qtyBtn").forEach(b=>b.addEventListener("click",()=>{
     qty = Math.max(1, qty + (b.dataset.action==="inc"?1:-1));
+    root.dataset.quantity = String(qty);
     val.textContent = qty.toLocaleString("fa-IR");
   }));
-  const onBasket=()=>{ const c=basket().reduce((t,i)=>t+Number(i.count||0),0);
+  activeDetailBasketHandler=()=>{ const c=basket().reduce((t,i)=>t+Number(i.count||0),0);
     document.querySelectorAll(".smart-basket").forEach(el=>{el.classList.toggle("is-visible",c>0); const s=el.querySelector(".smart-basket-count"); if(s)s.textContent=c;}); };
-  window.addEventListener("basketchange", onBasket);
+  window.addEventListener("basketchange", activeDetailBasketHandler);
 }
+
+let activeDetailBasketHandler;

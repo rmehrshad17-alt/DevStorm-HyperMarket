@@ -1,15 +1,18 @@
 import { html } from "../../../package/events/index.js";
 import { ProductCard } from "../ProductCard/productCard.js";
+import { normalizeProduct } from "../../../package/products/productMetadata.js";
+import { useNavigation } from "../../../package/router/router.js";
 
 export function ProductsCarousel({ id = "product-slider", title = "", products = [], category = "", moreText = "مشاهده همه", bgColor = "none", txColor="black", PdTitle="",image="store-03.svg"}) {
+    const navigate = useNavigation();
     const list = Array.isArray(products) ? products : (products.superMarket || []);
     const toAbsPath = (src) => {
         if (!src || /^(https?:|data:|\/)/.test(src)) return src;
         return "/src/" + src.replace(/^(\.\.\/)+/, "").replace(/^\.\//, "");
     };
-    const normalized = list.map((p) => ({
-        ...p,
-        category: category || p.category,
+    const normalized = list.map((p, index) => ({
+        ...normalizeProduct(category || p.productKind || "superMarket", p, index),
+        category: category || p.productKind || p.category,
         image: toAbsPath(p.image || p.img),
         price: p.price ?? p.discountedprice,
         realPrice: p.realPrice ?? p.realprice,
@@ -42,13 +45,13 @@ export function ProductsCarousel({ id = "product-slider", title = "", products =
         <section class="product-slider${bgColor === "red" ? " is-red" : ""}" id="${id}" data-shift="0">
             <div class="product-slider-top">
                 <div class="image">
-                    <img src="/src/assets/Icons/hyper/${image}">
+                    ${image ? html`<img src="/src/assets/Icons/hyper/${image}">` : ""}
                 </div>
                 <div class="titleProducts">${PdTitle}</div>
             </div>
             <div class="product-slider-head">
                 <h2 class="${txColor === "white" ? " is-white" : ""}">${title}</h2>
-                <a class="product-slider-more${txColor === "white" ? " is-white" : ""}" href="#">${moreText} <span aria-hidden="true">></span></a>
+                <a class="product-slider-more${txColor === "white" ? " is-white" : ""}" href="#" onclick=${(event) => { event.preventDefault(); navigate(`/products/${category || "all"}`); }}>${moreText} <span aria-hidden="true">←</span></a>
             </div>
 
             <div class="product-slider-viewport">

@@ -53,6 +53,14 @@
     font-size: 17px;
 }
 
+.product-card-brand {
+    display: inline-block;
+    margin-bottom: 8px;
+    color: #059669;
+    font-size: 12px;
+    font-weight: 700;
+}
+
 .product-card-content p {
     min-height: 42px;
     flex: 1;
@@ -128,9 +136,13 @@
 }
 
 .product-card-button {
-    min-width: 132px;
+    min-width: 116px;
     height: 42px;
-    padding: 0 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 0 12px;
     box-sizing: border-box;
     color: #059669;
     background: #fff;
@@ -143,9 +155,22 @@
     transition: background-color 0.2s ease, color 0.2s ease;
 }
 
+.product-card-button img {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+    filter: brightness(0) saturate(100%) invert(42%) sepia(93%) saturate(430%) hue-rotate(112deg) brightness(94%) contrast(96%);
+    transition: filter 0.2s ease, transform 0.2s ease;
+}
+
 .product-card-button:hover {
     color: #fff;
     background: #059669;
+}
+
+.product-card-button:hover img {
+    filter: none;
+    transform: translateY(-1px);
 }
 
 .product-card-basket {
@@ -179,6 +204,101 @@
     text-align: center;
     font-size: 15px;
     font-weight: 700;
+}
+
+.product-card-remove {
+    display: none;
+    width: 36px;
+    height: 36px;
+    align-items: center;
+    justify-content: center;
+    padding: 7px;
+    color: #b42318;
+    background: #fff;
+    border: 1px solid #f1c7c4;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: color 0.18s ease, background-color 0.18s ease, transform 0.18s ease;
+}
+
+.product-card-remove:hover {
+    color: #fff;
+    background: #d92d20;
+    transform: translateY(-1px);
+}
+
+.product-card-remove svg {
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.7;
+}
+
+.basket-undo {
+    position: fixed;
+    z-index: 1200;
+    right: 50%;
+    bottom: 20px;
+    display: flex;
+    min-width: 230px;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    padding: 12px 20px 15px;
+    overflow: hidden;
+    color: #fff;
+    background: linear-gradient(135deg, #10a878, #047857);
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    border-radius: 18px;
+    box-shadow: 0 8px 22px rgba(4, 120, 87, 0.3);
+    font-family: "IranSansWeb", sans-serif;
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(50%, 16px);
+    transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+.basket-undo.is-visible {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translate(50%, 0);
+}
+
+.basket-undo-action {
+    padding: 0;
+    color: inherit;
+    background: none;
+    border: 0;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.basket-undo-countdown {
+    font-size: 12px;
+    opacity: 0.88;
+}
+
+.basket-undo-progress {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 3px;
+    background: #d1fae5;
+    transform: scaleX(1);
+    transform-origin: right;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .product-card-remove,
+    .basket-undo {
+        transition: none;
+    }
 }
 
 
